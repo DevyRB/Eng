@@ -1,0 +1,2570 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Midterm English Exam Studio — แบบทดสอบเสมือนจริง อังกฤษสื่อสาร</title>
+  <!-- Google Fonts: IBM Plex Sans Thai & Newsreader -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================
+       DESIGN TOKENS — Editorial Paper & Ink Theme
+       ========================================================= */
+    :root {
+      --bg-paper: #F5F2EB;
+      --bg-surface: #FFFDF9;
+      --bg-subtle: #EDE8DC;
+      --border-warm: #D8D1C5;
+      --border-strong: #BEB5A4;
+      --grid-line: #E2DDD2;
+
+      --ink-primary: #1E201E;
+      --ink-secondary: #5F5B52;
+      --ink-muted: #7C776C;
+
+      --accent-green: #1E4D3B;
+      --accent-green-hover: #15392B;
+      --accent-green-soft: #E8F3EC;
+      --accent-green-border: #B3D1C0;
+      --accent-correct: #1E5E42;
+
+      --accent-red: #B54231;
+      --accent-red-soft: #FBECE9;
+      --accent-red-border: #E3B5AE;
+
+      --accent-ochre: #C2881E;
+      --accent-ochre-soft: #FBF5E6;
+      --accent-ochre-border: #E5CE9A;
+
+      --accent-navy: #2D4756;
+      --accent-navy-soft: #EAF0F2;
+      --accent-navy-border: #BCCDD6;
+
+      --accent-umber: #6E4F3A;
+      --accent-umber-soft: #F4EDE7;
+      --accent-umber-border: #D9C5B4;
+
+      --radius-sm: 4px;
+      --radius-md: 6px;
+      --radius-lg: 8px;
+      --radius-xl: 10px;
+
+      /* Crisp minimal editorial print shadows (no soft blur/glow) */
+      --shadow-sm: 0 2px 0 rgba(30, 32, 30, 0.06);
+      --shadow-md: 0 3px 0 rgba(30, 32, 30, 0.08);
+      --shadow-lg: 0 6px 0 rgba(30, 32, 30, 0.12);
+
+      --font-thai: 'IBM Plex Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-display: 'Newsreader', Georgia, serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-thai);
+      background-color: var(--bg-paper);
+      color: var(--ink-primary);
+      line-height: 1.65;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Subtle archival notebook grid lines */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 32px 32px;
+      opacity: 0.45;
+      z-index: -1;
+    }
+
+    /* =========================================================
+       LAYOUT & NAVIGATION HEADER
+       ========================================================= */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-surface);
+      border-bottom: 1.5px solid var(--border-warm);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-thai);
+      background-color: var(--bg-paper);
+      color: var(--ink-primary);
+      line-height: 1.65;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Subtle paper grain background accent */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image: radial-gradient(rgba(29, 39, 34, 0.03) 1px, transparent 0);
+      background-size: 24px 24px;
+      z-index: -1;
+    }
+
+    /* =========================================================
+       LAYOUT & NAVIGATION HEADER
+       ========================================================= */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 248, 245, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-warm);
+    }
+
+    .header-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-md);
+      background: var(--accent-green);
+      color: #FFFDF9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.25rem;
+      border: 1px solid #143629;
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--ink-secondary);
+      font-weight: 500;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 4px;
+      background: var(--bg-paper);
+      padding: 4px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-warm);
+    }
+
+    .nav-tab {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: var(--font-thai);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .nav-tab:hover {
+      color: var(--ink-primary);
+    }
+
+    .nav-tab.active {
+      background: var(--bg-surface);
+      color: var(--accent-green);
+      border-color: var(--border-warm);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Live Timer Pill in Header */
+    .header-timer {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-paper);
+      border: 1.5px solid var(--border-strong);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--ink-primary);
+    }
+
+    .header-timer.visible {
+      display: flex;
+    }
+
+    .header-timer.warn {
+      background: var(--accent-ochre-soft);
+      border-color: var(--accent-ochre);
+      color: #7A520D;
+    }
+
+    .header-timer.danger {
+      background: var(--accent-red-soft);
+      border-color: var(--accent-red);
+      color: var(--accent-red);
+    }
+
+    .nav-tab {
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: var(--font-thai);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .nav-tab:hover {
+      color: var(--ink-primary);
+    }
+
+    .nav-tab.active {
+      background: var(--bg-surface);
+      color: var(--accent-green);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Live Timer Pill in Header */
+    .header-timer {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-warm);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--ink-primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-timer.visible {
+      display: flex;
+    }
+
+    .header-timer.warn {
+      background: var(--accent-ochre-soft);
+      border-color: var(--accent-ochre);
+      color: #8E5E16;
+    }
+
+    .header-timer.danger {
+      background: var(--accent-red-soft);
+      border-color: var(--accent-red);
+      color: var(--accent-red);
+      animation: pulseBorder 1.2s infinite;
+    }
+
+    @keyframes pulseBorder {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(194, 73, 52, 0.25); }
+      50% { box-shadow: 0 0 0 6px rgba(194, 73, 52, 0); }
+    }
+
+    /* Main Container */
+    .main-container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 28px 20px 80px;
+    }
+
+    .view-section {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =========================================================
+       CARDS & TYPOGRAPHY
+       ========================================================= */
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent-green);
+      background: var(--accent-green-soft);
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+
+    .page-title {
+      font-family: var(--font-thai);
+      font-size: clamp(1.55rem, 3vw, 2.05rem);
+      font-weight: 700;
+      color: var(--ink-primary);
+      line-height: 1.3;
+      margin-bottom: 10px;
+    }
+
+    .page-subtitle {
+      font-size: 0.98rem;
+      color: var(--ink-secondary);
+      max-width: 680px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-thai);
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 12px 22px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-decoration: none;
+      user-select: none;
+    }
+
+    .btn-primary {
+      background: var(--accent-green);
+      color: #FFFDF9;
+      border-color: #143629;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-green-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-green-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-subtle);
+    }
+
+    .btn-danger-outline {
+      background: var(--bg-surface);
+      color: var(--accent-red);
+      border-color: var(--accent-red-border);
+    }
+
+    .btn-danger-outline:hover {
+      background: var(--accent-red-soft);
+    }
+
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      border-radius: var(--radius-sm);
+    }
+
+    /* =========================================================
+       START SCREEN / SETUP
+       ========================================================= */
+    .hero-card {
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .rule-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .rule-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-warm);
+      padding: 6px 11px;
+      border-radius: 999px;
+    }
+
+    .hero-stats-box {
+      background: var(--bg-paper);
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    .hero-stat-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--border-warm);
+      font-size: 0.88rem;
+    }
+
+    .hero-stat-row:last-child {
+      border-bottom: none;
+    }
+
+    .hero-stat-val {
+      font-family: var(--font-display);
+      font-weight: 700;
+      color: var(--accent-green);
+      font-size: 1rem;
+    }
+
+    .setup-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .setup-label {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .option-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .select-tile {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-warm);
+      background: var(--bg-surface);
+      cursor: pointer;
+      transition: all 0.16s ease;
+      text-align: left;
+      width: 100%;
+      font-family: var(--font-thai);
+    }
+
+    .select-tile:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-paper);
+    }
+
+    .select-tile.selected {
+      border-color: var(--accent-green);
+      background: var(--accent-green-soft);
+    }
+
+    .tile-radio {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid var(--border-strong);
+      margin-top: 3px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .select-tile.selected .tile-radio {
+      border-color: var(--accent-green);
+      background: var(--accent-green);
+    }
+
+    .select-tile.selected .tile-radio::after {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #FFFFFF;
+    }
+
+    .tile-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--ink-primary);
+      display: block;
+    }
+
+    .tile-desc {
+      font-size: 0.82rem;
+      color: var(--ink-secondary);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .timer-pills {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      padding-left: 30px;
+    }
+
+    .timer-pill {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border-warm);
+      background: var(--bg-surface);
+      font-family: var(--font-thai);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .timer-pill.selected {
+      background: var(--accent-green);
+      border-color: var(--accent-green);
+      color: #FFFFFF;
+    }
+
+    .start-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-warm);
+    }
+
+    /* =========================================================
+       EXAM INTERFACE
+       ========================================================= */
+    .exam-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .progress-wrap {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      margin-bottom: 6px;
+    }
+
+    .progress-track {
+      height: 8px;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border-warm);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent-green);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .question-card {
+      margin-bottom: 20px;
+    }
+
+    .q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .q-number {
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+    }
+
+    .cat-tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+
+    .cat-tag.animals-vocab {
+      background: var(--accent-green-soft);
+      color: var(--accent-green);
+      border-color: var(--accent-green-border);
+    }
+
+    .cat-tag.animals-list {
+      background: var(--accent-ochre-soft);
+      color: #8E5E16;
+      border-color: var(--accent-ochre-border);
+    }
+
+    .cat-tag.ai-vocab {
+      background: var(--accent-navy-soft);
+      color: var(--accent-navy);
+      border-color: var(--accent-navy-border);
+    }
+
+    .cat-tag.ai-proscons {
+      background: var(--accent-umber-soft);
+      color: var(--accent-umber);
+      border-color: var(--accent-umber-border);
+    }
+
+    .click-hint {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+
+    .q-stem {
+      font-size: clamp(1.08rem, 2.2vw, 1.24rem);
+      font-weight: 600;
+      color: var(--ink-primary);
+      line-height: 1.75;
+      margin-bottom: 14px;
+    }
+
+    /* Clickable English Word Tokens */
+    .word-token {
+      cursor: pointer;
+      border-bottom: 1.5px dotted rgba(31, 92, 74, 0.42);
+      border-radius: 3px;
+      padding: 0 1px;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .word-token:hover {
+      background-color: var(--accent-green-soft);
+      color: var(--accent-green);
+      border-bottom-color: var(--accent-green);
+    }
+
+    .word-token.active-word {
+      background-color: var(--accent-green);
+      color: #FFFFFF;
+      border-bottom-color: transparent;
+    }
+
+    .translate-toggle-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .btn-translate {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-warm);
+      color: var(--ink-secondary);
+      font-family: var(--font-thai);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .btn-translate:hover {
+      background: var(--border-warm);
+      color: var(--ink-primary);
+    }
+
+    .stem-thai-box {
+      display: none;
+      background: var(--bg-paper);
+      border-left: 3px solid var(--accent-green);
+      padding: 10px 14px;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.92rem;
+      color: var(--ink-secondary);
+      margin-bottom: 20px;
+    }
+
+    .stem-thai-box.visible {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+
+    /* Choices */
+    .choices-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .choice-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      width: 100%;
+      text-align: left;
+      padding: 15px 18px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-warm);
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      font-family: var(--font-thai);
+      font-size: 1rem;
+      line-height: 1.55;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      position: relative;
+    }
+
+    .choice-btn:hover:not(.locked) {
+      border-color: var(--accent-green);
+      background: var(--bg-paper);
+      transform: translateX(2px);
+    }
+
+    .choice-btn.locked {
+      cursor: default;
+    }
+
+    .choice-letter {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-warm);
+      color: var(--ink-secondary);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .choice-text {
+      flex: 1;
+      font-weight: 500;
+    }
+
+    .choice-status-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      flex-shrink: 0;
+      display: none;
+    }
+
+    /* Correct / Wrong choice states */
+    .choice-btn.is-correct {
+      background: var(--accent-green-soft);
+      border-color: var(--accent-correct);
+    }
+
+    .choice-btn.is-correct .choice-letter {
+      background: var(--accent-correct);
+      border-color: var(--accent-correct);
+      color: #FFFDF9;
+    }
+
+    .choice-btn.is-correct .choice-status-badge {
+      display: inline-block;
+      background: var(--accent-correct);
+      color: #FFFDF9;
+    }
+
+    .choice-btn.is-correct .choice-letter {
+      background: var(--accent-green);
+      border-color: var(--accent-green);
+      color: #FFFFFF;
+    }
+
+    .choice-btn.is-correct .choice-status-badge {
+      display: inline-block;
+      background: var(--accent-green);
+      color: #FFFFFF;
+    }
+
+    .choice-btn.is-wrong {
+      background: var(--accent-red-soft);
+      border-color: var(--accent-red);
+    }
+
+    .choice-btn.is-wrong .choice-letter {
+      background: var(--accent-red);
+      border-color: var(--accent-red);
+      color: #FFFFFF;
+    }
+
+    .choice-btn.is-wrong .choice-status-badge {
+      display: inline-block;
+      background: var(--accent-red);
+      color: #FFFFFF;
+    }
+
+    .choice-btn.dimmed {
+      opacity: 0.68;
+    }
+
+    /* Personalized Feedback Panel */
+    .feedback-panel {
+      display: none;
+      margin-top: 22px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-warm);
+      overflow: hidden;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .feedback-panel.visible {
+      display: block;
+    }
+
+    .feedback-banner {
+      padding: 14px 18px;
+      font-weight: 700;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .feedback-panel.correct .feedback-banner {
+      background: var(--accent-green-soft);
+      color: var(--accent-green);
+      border-bottom: 1px solid var(--accent-green-border);
+    }
+
+    .feedback-panel.wrong .feedback-banner {
+      background: var(--accent-red-soft);
+      color: var(--accent-red);
+      border-bottom: 1px solid var(--accent-red-border);
+    }
+
+    .feedback-body {
+      padding: 18px;
+      background: var(--bg-surface);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .fb-block {
+      font-size: 0.92rem;
+      line-height: 1.65;
+    }
+
+    .fb-block-title {
+      font-weight: 700;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .fb-wrong-title { color: var(--accent-red); }
+    .fb-right-title { color: var(--accent-green); }
+    .fb-others-title { color: var(--ink-primary); }
+
+    .fb-others-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .fb-others-list li {
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+      padding-left: 12px;
+      border-left: 2px solid var(--border-warm);
+    }
+
+    .memory-tip-box {
+      background: var(--accent-ochre-soft);
+      border: 1px solid var(--accent-ochre-border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      color: #6B4610;
+    }
+
+    .memory-tip-box strong {
+      color: #8E5E16;
+    }
+
+    .exam-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 20px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* =========================================================
+       FLOATING WORD INSPECTOR POPOVER
+       ========================================================= */
+    .word-popover {
+      position: fixed;
+      z-index: 100;
+      width: min(330px, calc(100vw - 24px));
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
+      padding: 16px;
+      display: none;
+      animation: popIn 0.16s ease;
+    }
+
+    .word-popover.visible {
+      display: block;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(6px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .wp-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .wp-word {
+      font-family: var(--font-display);
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      line-height: 1.2;
+    }
+
+    .wp-meta {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .wp-close {
+      background: var(--bg-subtle);
+      border: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      cursor: pointer;
+      color: var(--ink-secondary);
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .wp-close:hover {
+      background: var(--border-warm);
+      color: var(--ink-primary);
+    }
+
+    .wp-audio-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-green-soft);
+      color: var(--accent-green);
+      border: 1px solid var(--accent-green-border);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-family: var(--font-thai);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+
+    .wp-audio-btn:hover {
+      background: var(--accent-green);
+      color: #FFFFFF;
+    }
+
+    .wp-meaning {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+      margin-bottom: 8px;
+    }
+
+    .wp-tip {
+      font-size: 0.83rem;
+      color: #6B4610;
+      background: var(--accent-ochre-soft);
+      border: 1px solid var(--accent-ochre-border);
+      padding: 8px 10px;
+      border-radius: 8px;
+      line-height: 1.5;
+    }
+
+    /* =========================================================
+       RESULTS & DIAGNOSTIC DASHBOARD
+       ========================================================= */
+    .results-hero {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 28px;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .score-ring {
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      background: var(--accent-green-soft);
+      border: 6px solid var(--accent-green);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .score-ring.mid {
+      background: var(--accent-ochre-soft);
+      border-color: var(--accent-ochre);
+    }
+
+    .score-ring.low {
+      background: var(--accent-red-soft);
+      border-color: var(--accent-red);
+    }
+
+    .score-big {
+      font-family: var(--font-display);
+      font-size: 2.1rem;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--ink-primary);
+    }
+
+    .score-sub {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      margin-top: 4px;
+    }
+
+    .results-meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .meta-pill {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-warm);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .cat-breakdown-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .cat-bar-item {
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-paper);
+      border: 1px solid var(--border-warm);
+    }
+
+    .cat-bar-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cat-bar-name {
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--ink-primary);
+    }
+
+    .weak-tag {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-red-soft);
+      color: var(--accent-red);
+      border: 1px solid var(--accent-red-border);
+      margin-left: 8px;
+    }
+
+    .strong-tag {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-green-soft);
+      color: var(--accent-green);
+      border: 1px solid var(--accent-green-border);
+      margin-left: 8px;
+    }
+
+    .cat-bar-track {
+      height: 10px;
+      background: var(--border-warm);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .cat-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.5s ease;
+    }
+
+    .cat-advice {
+      font-size: 0.84rem;
+      color: var(--ink-secondary);
+    }
+
+    /* Mistakes Review Accordion */
+    .mistake-card {
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+
+    .mistake-header {
+      padding: 16px 18px;
+      background: var(--bg-paper);
+      border-bottom: 1px solid var(--border-warm);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .mistake-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 0.92rem;
+    }
+
+    .compare-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .compare-box {
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+    }
+
+    .compare-box.picked {
+      background: var(--accent-red-soft);
+      border: 1px solid var(--accent-red-border);
+      color: #8A2C1C;
+    }
+
+    .compare-box.answer {
+      background: var(--accent-green-soft);
+      border: 1px solid var(--accent-green-border);
+      color: #144234;
+    }
+
+    /* =========================================================
+       STUDY GUIDE: VOCAB & STRATEGIES
+       ========================================================= */
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 18px 0 22px;
+    }
+
+    .filter-pill {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-warm);
+      background: var(--bg-surface);
+      font-family: var(--font-thai);
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-pill.active {
+      background: var(--accent-green);
+      border-color: var(--accent-green);
+      color: #FFFFFF;
+    }
+
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .vocab-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .vocab-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .vocab-en {
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .vocab-pron {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+
+    .vocab-th {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--accent-green);
+    }
+
+    .vocab-trick {
+      font-size: 0.84rem;
+      color: #6B4610;
+      background: var(--accent-ochre-soft);
+      border: 1px solid var(--accent-ochre-border);
+      padding: 8px 10px;
+      border-radius: 8px;
+      margin-top: auto;
+    }
+
+    .pros-cons-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 16px;
+    }
+
+    .pc-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+
+    .pc-box.pros { border-top: 4px solid var(--accent-green); }
+    .pc-box.cons { border-top: 4px solid var(--accent-red); }
+
+    .pc-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .pc-list li {
+      font-size: 0.9rem;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--border-warm);
+    }
+
+    .pc-list li:last-child { border-bottom: none; }
+
+    .strategy-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 20px;
+    }
+
+    .strategy-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .strategy-num {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--accent-green);
+      margin-bottom: 6px;
+    }
+
+    .strategy-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+      color: var(--ink-primary);
+    }
+
+    .strategy-card p, .strategy-card li {
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+      line-height: 1.65;
+    }
+
+    .strategy-card ul {
+      padding-left: 18px;
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .spelling-alert {
+      background: var(--accent-ochre-soft);
+      border: 1px solid var(--accent-ochre-border);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      margin-top: 20px;
+      font-size: 0.9rem;
+      color: #6B4610;
+    }
+
+    /* =========================================================
+       RESPONSIVE
+       ========================================================= */
+    @media (max-width: 768px) {
+      .hero-grid,
+      .setup-grid,
+      .results-hero,
+      .compare-row,
+      .pros-cons-grid,
+      .strategy-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .score-ring {
+        margin: 0 auto;
+      }
+
+      .card {
+        padding: 20px;
+      }
+
+      .nav-tabs {
+        width: 100%;
+        overflow-x: auto;
+      }
+
+      .nav-tab {
+        flex: 1;
+        justify-content: center;
+        font-size: 0.82rem;
+        padding: 8px 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= HEADER ================= -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand" onclick="switchTab('exam')">
+        <div class="brand-mark">M</div>
+        <div class="brand-text">
+          <h1>Midterm English Exam Studio</h1>
+          <span>สนามสอบเสมือนจริง อังกฤษสื่อสาร (Endangered Animals &amp; AI)</span>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="เมนูหลัก">
+        <button class="nav-tab active" data-tab="exam" onclick="switchTab('exam')">
+          📝 สนามสอบ
+        </button>
+        <button class="nav-tab" data-tab="vocab" onclick="switchTab('vocab')">
+          📚 คลังคำศัพท์ &amp; วิธีจำ
+        </button>
+        <button class="nav-tab" data-tab="strategy" onclick="switchTab('strategy')">
+          🎯 เทคนิคทำข้อสอบ
+        </button>
+      </nav>
+
+      <div id="headerTimer" class="header-timer" aria-live="polite">
+        <span>⏱</span>
+        <span id="timerDisplay">20:00</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main class="main-container">
+
+    <!-- =======================================================
+         TAB 1: EXAM (Setup -> Active Quiz -> Results)
+         ======================================================= -->
+    <section id="tab-exam" class="view-section active">
+
+      <!-- 1A. SETUP SCREEN -->
+      <div id="exam-setup">
+        <div class="card hero-card">
+          <div class="hero-grid">
+            <div>
+              <span class="section-eyebrow">MIDTERM MOCK EXAM • ม.4 อังกฤษสื่อสาร</span>
+              <h2 class="page-title">ฝึกทำข้อสอบเสมือนจริงแบบเดาไม่ได้</h2>
+              <p class="page-subtitle">
+                ออกแบบมาเพื่อวัดความเข้าใจจริง ช้อยส์ทุกข้อมีความยาวและโครงสร้างเท่ากัน กระจายตำแหน่งคำตอบ A, B, C, D แบบสมดุลไร้แพทเทิร์น พร้อมคลิกแปลศัพท์และฟังเสียงอ่านได้ทุกคำ
+              </p>
+              <div class="rule-badges">
+                <span class="rule-badge">⚖️ ช้อยส์ยาวเท่ากันทุกข้อ</span>
+                <span class="rule-badge">🔀 สุ่มตำแหน่งไร้แพทเทิร์น</span>
+                <span class="rule-badge">👆 คลิกแปลศัพท์ได้ทุกคำ</span>
+                <span class="rule-badge">📊 วิเคราะห์จุดอ่อนรายบท</span>
+              </div>
+            </div>
+            <div class="hero-stats-box">
+              <div class="hero-stat-row">
+                <span>คลังข้อสอบทั้งหมด</span>
+                <span class="hero-stat-val">28 ข้อ</span>
+              </div>
+              <div class="hero-stat-row">
+                <span>หมวด Endangered Animals</span>
+                <span class="hero-stat-val">14 ข้อ</span>
+              </div>
+              <div class="hero-stat-row">
+                <span>หมวด AI &amp; Technology</span>
+                <span class="hero-stat-val">14 ข้อ</span>
+              </div>
+              <div class="hero-stat-row">
+                <span>เฉลยละเอียดเฉพาะบุคคล</span>
+                <span class="hero-stat-val">100%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="setup-grid">
+            <!-- Mode Selection -->
+            <div>
+              <div class="setup-label">1. เลือกโหมดการสอบ</div>
+              <div class="option-stack">
+                <button type="button" class="select-tile selected" id="mode-timed" onclick="selectMode('timed')">
+                  <span class="tile-radio"></span>
+                  <div>
+                    <span class="tile-title">⏱ โหมดสอบจริง (จับเวลา)</span>
+                    <span class="tile-desc">จำลองความกดดันในห้องสอบ หมดเวลาตัดจบและตรวจคะแนนทันที</span>
+                  </div>
+                </button>
+                <div class="timer-pills" id="timerPills">
+                  <button type="button" class="timer-pill" onclick="selectTimer(15, this)">15 นาที</button>
+                  <button type="button" class="timer-pill selected" onclick="selectTimer(25, this)">25 นาที</button>
+                </div>
+
+                <button type="button" class="select-tile" id="mode-practice" onclick="selectMode('practice')">
+                  <span class="tile-radio"></span>
+                  <div>
+                    <span class="tile-title">📖 โหมดฝึกซ้อม (ไม่จับเวลา)</span>
+                    <span class="tile-desc">ค่อยๆ อ่านโจทย์ คลิกเรียนคำศัพท์ และทำความเข้าใจเฉลยแบบสบายๆ</span>
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            <!-- Scope Selection -->
+            <div>
+              <div class="setup-label">2. เลือกขอบเขตข้อสอบ</div>
+              <div class="option-stack">
+                <button type="button" class="select-tile selected" data-scope="all" onclick="selectScope('all', this)">
+                  <span class="tile-radio"></span>
+                  <div>
+                    <span class="tile-title">ชุดเต็ม Midterm (28 ข้อ — ครบทุกบท)</span>
+                    <span class="tile-desc">บทละ 7 ข้อ สมดุลคำตอบ A/B/C/D อย่างละ 7 ข้อเป๊ะ</span>
+                  </div>
+                </button>
+                <button type="button" class="select-tile" data-scope="quick" onclick="selectScope('quick', this)">
+                  <span class="tile-radio"></span>
+                  <div>
+                    <span class="tile-title">ฝึกด่วน Quick Drill (12 ข้อ — สุ่มทุกบท)</span>
+                    <span class="tile-desc">บทละ 3 ข้อ สมดุลคำตอบ A/B/C/D อย่างละ 3 ข้อ</span>
+                  </div>
+                </button>
+                <button type="button" class="select-tile" data-scope="animals-vocab" onclick="selectScope('animals-vocab', this)">
+                  <span class="tile-radio"></span>
+                  <div>
+                    <span class="tile-title">เจาะลึก: Endangered Animals Vocab (7 ข้อ)</span>
+                    <span class="tile-desc">Species, Habitat, Deforestation, Poaching, Extinct...</span>
+                  </div>
+                </button>
+                <button type="button" class="select-tile" data-scope="animals-list" onclick="selectScope('animals-list', this)">
+                  <span class="tile-radio"></span>
+                  <div>
+                    <span class="tile-title">เจาะลึก: Endangered Animals List (7 ข้อ)</span>
+                    <span class="tile-desc">Amur leopard, Javan Rhino, Hawksbill turtle...</span>
+                  </div>
+                </button>
+                <button type="button" class="select-tile" data-scope="ai-vocab" onclick="selectScope('ai-vocab', this)">
+                  <span class="tile-radio"></span>
+                  <div>
+                    <span class="tile-title">เจาะลึก: AI &amp; Technology Vocab (7 ข้อ)</span>
+                    <span class="tile-desc">Innovation, Digital Footprint, Consent, Misinformation...</span>
+                  </div>
+                </button>
+                <button type="button" class="select-tile" data-scope="ai-proscons" onclick="selectScope('ai-proscons', this)">
+                  <span class="tile-radio"></span>
+                  <div>
+                    <span class="tile-title">เจาะลึก: AI Advantages &amp; Disadvantages (7 ข้อ)</span>
+                    <span class="tile-desc">แยกข้อดี (Pros) และข้อเสีย (Cons) ในสถานการณ์จริง</span>
+                  </div>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="start-footer">
+            <div style="font-size: 0.88rem; color: var(--ink-secondary);">
+              💡 <strong>เคล็ดลับ:</strong> ระหว่างทำข้อสอบ สามารถ <strong>คลิกที่คำภาษาอังกฤษใดก็ได้</strong> เพื่อดูคำแปลและฟังเสียงอ่าน
+            </div>
+            <button type="button" class="btn btn-primary" onclick="startExam()">
+              เริ่มทำข้อสอบทันที →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1B. ACTIVE QUIZ SCREEN -->
+      <div id="exam-active" style="display: none;">
+        <div class="exam-topbar">
+          <div class="progress-wrap">
+            <div class="progress-meta">
+              <span id="progressText">ข้อที่ 1 จาก 28</span>
+              <span id="liveScoreText">ถูก 0 ข้อ</span>
+            </div>
+            <div class="progress-track">
+              <div id="progressFill" class="progress-fill" style="width: 0%;"></div>
+            </div>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="finishExamEarly()">
+            ส่งข้อสอบ &amp; ดูผล
+          </button>
+        </div>
+
+        <div class="card question-card">
+          <div class="q-header">
+            <span id="qNumberLabel" class="q-number">Question 01 / 28</span>
+            <span id="qCatTag" class="cat-tag animals-vocab">Endangered Animals Vocabulary</span>
+          </div>
+
+          <div class="click-hint">
+            <span>👆 แตะหรือคลิกที่คำภาษาอังกฤษใดก็ได้ในโจทย์และตัวเลือกเพื่อแปลศัพท์และฟังเสียงอ่าน</span>
+          </div>
+
+          <div id="qStem" class="q-stem"></div>
+
+          <div class="translate-toggle-row">
+            <button type="button" class="btn-translate" id="toggleStemThaiBtn" onclick="toggleStemThai()">
+              🌐 แปลโจทย์ทั้งประโยค
+            </button>
+          </div>
+
+          <div id="qStemThai" class="stem-thai-box"></div>
+
+          <div id="choicesList" class="choices-list"></div>
+
+          <!-- Instant Personalized Feedback -->
+          <div id="feedbackPanel" class="feedback-panel">
+            <div id="feedbackBanner" class="feedback-banner"></div>
+            <div id="feedbackBody" class="feedback-body"></div>
+          </div>
+
+          <div class="exam-actions">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="returnToSetup()">
+              ← กลับหน้าตั้งค่า
+            </button>
+            <button type="button" id="nextBtn" class="btn btn-primary" style="display: none;" onclick="nextQuestion()">
+              ข้อถัดไป →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1C. RESULTS & DIAGNOSTIC DASHBOARD -->
+      <div id="exam-results" style="display: none;">
+        <div class="card" style="margin-bottom: 22px;">
+          <div class="results-hero">
+            <div id="scoreRing" class="score-ring">
+              <span id="resScoreBig" class="score-big">0/28</span>
+              <span id="resPercent" class="score-sub">0%</span>
+            </div>
+            <div>
+              <span id="resStatusBadge" class="section-eyebrow">ผลการประเมิน</span>
+              <h2 id="resHeadline" class="page-title" style="margin-bottom: 6px;">สรุปผลการสอบ Midterm</h2>
+              <p id="resSummaryText" class="page-subtitle"></p>
+              <div class="results-meta-pills">
+                <span id="resTimePill" class="meta-pill">⏱ ใช้เวลา: 00:00</span>
+                <span id="resCorrectPill" class="meta-pill">✅ ถูก: 0 ข้อ</span>
+                <span id="resWrongPill" class="meta-pill">❌ ผิด/ข้าม: 0 ข้อ</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 18px; border-top: 1px solid var(--border-warm);">
+            <button type="button" id="retryMistakesBtn" class="btn btn-danger-outline" onclick="retryMistakes()">
+              🔁 ทำเฉพาะข้อที่ผิดซ้ำ
+            </button>
+            <button type="button" class="btn btn-primary" onclick="startExam()">
+              🔀 เริ่มสอบชุดใหม่ (สุ่มโจทย์และช้อยส์ใหม่)
+            </button>
+            <button type="button" class="btn btn-secondary" onclick="returnToSetup()">
+              ⚙️ กลับหน้าตั้งค่า
+            </button>
+          </div>
+        </div>
+
+        <!-- Category Performance Breakdown -->
+        <div class="card" style="margin-bottom: 22px;">
+          <h3 style="font-size: 1.15rem; margin-bottom: 4px;">📊 วิเคราะห์จุดอ่อนรายบท (Category Breakdown)</h3>
+          <p style="font-size: 0.88rem; color: var(--ink-secondary);">
+            ระบบแยกคะแนนตามหัวข้อสอบจริง หากบทไหนต่ำกว่า 70% จะขึ้นป้าย <strong>ควรทบทวนด่วน</strong> พร้อมคำแนะนำเฉพาะบท
+          </p>
+          <div id="catBreakdownList" class="cat-breakdown-list"></div>
+        </div>
+
+        <!-- Missed Questions Review -->
+        <div class="card">
+          <h3 style="font-size: 1.15rem; margin-bottom: 4px;">📝 ทบทวนข้อที่ผิด &amp; ช็อตโน้ตวิธีจำ</h3>
+          <p id="mistakesSubtitle" style="font-size: 0.88rem; color: var(--ink-secondary); margin-bottom: 16px;"></p>
+          <div id="mistakesContainer"></div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- =======================================================
+         TAB 2: VOCAB & MNEMONICS
+         ======================================================= -->
+    <section id="tab-vocab" class="view-section">
+      <div class="card" style="margin-bottom: 20px;">
+        <span class="section-eyebrow">STUDY GUIDE • คลังคำศัพท์ออกสอบ</span>
+        <h2 class="page-title">คลังคำศัพท์ ช็อตโน้ต &amp; วิธีจำทั้งหมด</h2>
+        <p class="page-subtitle">
+          รวมครบทุกคำตามแนวข้อสอบ Midterm พร้อมปุ่มฟังเสียงอ่านและทริคจำภาษาไทยแบบเข้าใจง่าย
+        </p>
+
+        <div class="filter-pills" id="vocabFilters">
+          <button type="button" class="filter-pill active" onclick="renderVocab('all', this)">ทั้งหมด</button>
+          <button type="button" class="filter-pill" onclick="renderVocab('animals-vocab', this)">🐯 Endangered Vocab (8)</button>
+          <button type="button" class="filter-pill" onclick="renderVocab('animals-list', this)">🦏 Animals List (8)</button>
+          <button type="button" class="filter-pill" onclick="renderVocab('ai-vocab', this)">💻 AI &amp; Tech Vocab (8)</button>
+          <button type="button" class="filter-pill" onclick="renderVocab('ai-proscons', this)">⚖️ AI Pros &amp; Cons</button>
+        </div>
+
+        <div id="vocabGrid" class="vocab-grid"></div>
+        <div id="prosConsSection" style="display: none;"></div>
+
+        <div class="spelling-alert">
+          <strong>✍️ ระวังการสะกดคำในข้อสอบเขียน (Spelling Check):</strong><br />
+          • เขียนว่า <strong>Species</strong> (ไม่ใช่ Speices) — จำว่า <em>Spec-i-es</em><br />
+          • เขียนว่า <strong>California Condor</strong> (ไม่ใช่ Condo) — มีตัว <strong>r</strong> ลงท้าย หมายถึงนกแร้งแคลิฟอร์เนีย<br />
+          • เขียนว่า <strong>Artificial Intelligence</strong> (ไม่ใช่ Artificail Intellegence) — ลงท้ายด้วย <em>-cial</em> และ <em>-gence</em>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         TAB 3: EXAM STRATEGIES
+         ======================================================= -->
+    <section id="tab-strategy" class="view-section">
+      <div class="card">
+        <span class="section-eyebrow">EXAM STRATEGIES • เทคนิคทำข้อสอบให้ได้เต็ม</span>
+        <h2 class="page-title">เทคนิคทำข้อสอบอังกฤษสื่อสารแบบไม่โดนหลอก</h2>
+        <p class="page-subtitle">
+          วิธีสังเกตคำใบ้ (Context Clues) แยกคำที่ความหมายใกล้กัน และบริหารเวลาในห้องสอบจริง
+        </p>
+
+        <div class="strategy-grid">
+          <div class="strategy-card">
+            <div class="strategy-num">01</div>
+            <h3>จับคำใบ้ในโจทย์ (Context Clues)</h3>
+            <p>ข้อสอบแนวนี้มักซ่อน "คีย์เวิร์ด" ไว้ในประโยคเสมอ ไม่ต้องแปลทุกคำก็ตอบถูกได้:</p>
+            <ul>
+              <li>เจอ <strong>illegally hunt / sell</strong> → ตอบ <strong>Poaching</strong> ทันที</li>
+              <li>เจอ <strong>kill too many animals</strong> → ตอบ <strong>Overhunting</strong></li>
+              <li>เจอ <strong>cut down trees / forests</strong> → ตอบ <strong>Deforestation</strong></li>
+              <li>เจอ <strong>completely disappears / no left</strong> → ตอบ <strong>Extinct</strong></li>
+              <li>เจอ <strong>very few remain / hard to find</strong> → ตอบ <strong>Rare</strong></li>
+            </ul>
+          </div>
+
+          <div class="strategy-card">
+            <div class="strategy-num">02</div>
+            <h3>แยกคู่คำที่คนชอบสับสนที่สุด</h3>
+            <p>ครูมักเอาคำที่ใกล้กันมาหลอกในช้อยส์เดียวกัน ให้จำความต่างให้ขาด:</p>
+            <ul>
+              <li><strong>Habitat</strong> (ที่อยู่อาศัย) vs <strong>Habitat loss</strong> (การสูญเสียที่อยู่อาศัย)</li>
+              <li><strong>Facial recognition</strong> (สแกนใบหน้า) vs <strong>Voice recognition</strong> (จำเสียงพูด)</li>
+              <li><strong>Chatbot</strong> (โปรแกรมตอบแชทอัตโนมัติ) vs <strong>AI</strong> (ปัญญาประดิษฐ์ภาพรวม เช่น วิเคราะห์ภาพการแพทย์)</li>
+              <li><strong>Consent</strong> (การขออนุญาต/ยินยอม) vs <strong>Digital Footprint</strong> (ร่องรอยข้อมูลออนไลน์ที่เราทิ้งไว้)</li>
+            </ul>
+          </div>
+
+          <div class="strategy-card">
+            <div class="strategy-num">03</div>
+            <h3>ดูหน้าที่ของคำ (Part of Speech)</h3>
+            <p>เช็กตำแหน่งช่องว่างช่วยตัดช้อยส์ผิดได้เร็วมาก:</p>
+            <ul>
+              <li>หลัง <strong>is considered ___</strong> หรือ <strong>is ___</strong> มักเป็น <strong>Adjective</strong> เช่น <em>extinct, rare</em></li>
+              <li>หลัง <strong>a / an / the / its natural ___</strong> ต้องเป็น <strong>Noun</strong> เช่น <em>species, habitat, chatbot</em></li>
+              <li>หลัง <strong>ask for your ___</strong> ต้องเป็น <strong>Noun</strong> เช่น <em>consent</em></li>
+            </ul>
+          </div>
+
+          <div class="strategy-card">
+            <div class="strategy-num">04</div>
+            <h3>บริหารเวลาในห้องสอบจริง</h3>
+            <p>อย่าติดอยู่กับข้อเดียวนานเกินไป:</p>
+            <ul>
+              <li>ข้อสอบ 28 ข้อในเวลา 20 นาที เฉลี่ยข้อละประมาณ <strong>40 วินาที</strong></li>
+              <li>อ่านประโยคให้จบก่อนดูช้อยส์ แล้วนึกคำตอบในใจก่อน จะไม่โดนช้อยส์หลอก</li>
+              <li>ข้อ Pros &amp; Cons ให้ดูอารมณ์ประโยคว่าเป็น <strong>เรื่องดี (Advantage)</strong> หรือ <strong>ปัญหา/ความเสี่ยง (Disadvantage)</strong></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= FLOATING WORD INSPECTOR ================= -->
+  <div id="wordPopover" class="word-popover" role="dialog" aria-label="คำแปลศัพท์">
+    <div class="wp-top">
+      <div>
+        <div id="wpWord" class="wp-word">Word</div>
+        <div id="wpMeta" class="wp-meta">noun • /pronunciation/</div>
+      </div>
+      <button type="button" class="wp-close" onclick="closePopover()" aria-label="ปิด">✕</button>
+    </div>
+    <button type="button" class="wp-audio-btn" id="wpAudioBtn">
+      🔊 ฟังเสียงอ่าน
+    </button>
+    <div id="wpMeaning" class="wp-meaning">ความหมาย</div>
+    <div id="wpTip" class="wp-tip" style="display: none;"></div>
+  </div>
+
+  <!-- ================= APPLICATION SCRIPT ================= -->
+  <script>
+    /* =========================================================
+       1. BUILT-IN ENGLISH-TO-THAI DICTIONARY
+       Covers all multi-word phrases + every single word in all 28 questions & choices
+       ========================================================= */
+    const PHRASES = [
+      "Artificial intelligence", "Digital Footprint", "Digital footprint",
+      "Facial recognition", "Voice recognition", "Habitat loss", "habitat loss",
+      "Amur leopard", "Javan Rhino", "Javan rhino", "Sumatran Orangutan", "Sumatran orangutan",
+      "California Condor", "California condor", "Mountain Gorilla", "Mountain gorilla",
+      "Sumatran tiger", "Hawksbill turtle", "Golden Poison frog", "Golden poison frog",
+      "coral reefs", "bamboo forests", "rainforest", "climate change", "illegal hunting",
+      "natural home", "medical images", "smart speaker", "social media", "online history",
+      "saves time", "works 24/7", "privacy problems", "ethical problems", "daily life",
+      "cut down", "too much dependence", "replace some jobs", "make mistakes"
+    ];
+
+    const DICT = {
+      // Key Exam Phrases & Vocab
+      "species": { pos: "n.", pron: "สปี-ชีส์", th: "สายพันธุ์ / ชนิดของสิ่งมีชีวิต", tip: "จำ: กลุ่มสัตว์ชนิดเดียวกัน (same kind) สะกด S-p-e-c-i-e-s" },
+      "habitat": { pos: "n.", pron: "แฮบ-บิ-แทท", th: "ถิ่นที่อยู่อาศัยตามธรรมชาติ", tip: "จำ: แฮบ-บิ-แทท = บ้านของสัตว์ (natural home) ที่มีอาหารและน้ำ" },
+      "deforestation": { pos: "n.", pron: "ดี-ฟอ-เรส-เท-ชัน", th: "การตัดไม้ทำลายป่า", tip: "จำ: De (เอาออก) + Forest (ป่า) = เอาป่าออกไป" },
+      "habitat loss": { pos: "n.", pron: "แฮบ-บิ-แทท ลอส", th: "การสูญเสียถิ่นที่อยู่อาศัย", tip: "จำ: Habitat (บ้าน) + Loss (หายไป) = สัตว์ไม่มีบ้านอยู่" },
+      "extinct": { pos: "adj.", pron: "เอ็กซ์-ทิงก์ท", th: "สูญพันธุ์ (หมดไปจากโลกแล้ว)", tip: "จำ: Ex (ออก/หมด) = หายไปหมดโลก ไม่เหลือแม้แต่ตัวเดียว" },
+      "extinction": { pos: "n.", pron: "เอ็กซ์-ทิงก์-ชัน", th: "การสูญพันธุ์", tip: "คำนามของ Extinct" },
+      "rare": { pos: "adj.", pron: "แรร์", th: "หายาก (เหลือน้อยมาก)", tip: "จำ: แรร์ไอเทม = หายาก เหลือน้อยแต่ยังไม่สูญพันธุ์" },
+      "overhunting": { pos: "n.", pron: "โอ-เวอร์-ฮัน-ทิง", th: "การล่าสัตว์มากเกินไป", tip: "จำ: Over (มากเกินไป) + Hunting (การล่า) = ล่าเยอะเกินจนสัตว์ลดลง" },
+      "poaching": { pos: "n.", pron: "โพช-ชิง", th: "การลักลอบล่าสัตว์อย่างผิดกฎหมาย", tip: "จำ: คีย์เวิร์ดคือ illegally (ผิดกฎหมาย) เพื่อเอาไปขาย" },
+      "endangered": { pos: "adj.", pron: "เอ็น-เดน-เจอร์ด", th: "ใกล้สูญพันธุ์", tip: "จำ: มีคำว่า danger (อันตราย) ซ่อนอยู่ข้างใน" },
+
+      // Endangered Animals List
+      "amur leopard": { pos: "n.", pron: "อามูร์ เลพ-เพิร์ด", th: "เสือดาวอามูร์", tip: "เสือดาวหายากที่สุดในโลก อาศัยในเขตหนาวรัสเซีย/จีน ถูกล่าเอาขน" },
+      "javan rhino": { pos: "n.", pron: "จา-แวน ไร-โน", th: "แรดชวา", tip: "แรดนอเดียวแห่งเกาะชวา อินโดนีเซีย เหลือน้อยมากในป่า" },
+      "sumatran orangutan": { pos: "n.", pron: "สุ-มา-ตรัน โอ-รัง-อู-ตัน", th: "ลิงอุรังอุตังสุมาตรา", tip: "ลิงใหญ่ขนสีส้มแดง อาศัยบนต้นไม้ เกาะสุมาตรา เดือดร้อนจากการตัดป่า" },
+      "california condor": { pos: "n.", pron: "แคลิ-ฟอร์-เนีย คอน-ดอร์", th: "นกแร้งแคลิฟอร์เนีย", tip: "นกบินได้ขนาดใหญ่ที่สุดในอเมริกาเหนือ ระวังสะกด Condor (มี r)" },
+      "mountain gorilla": { pos: "n.", pron: "เมาน์-เทน กอ-ริล-ลา", th: "กอริลลาภูเขา", tip: "กอริลลาอาศัยในป่าภูเขาแอฟริกา ต้องการป่าเพื่ออาหารและที่อยู่อาศัย" },
+      "sumatran tiger": { pos: "n.", pron: "สุ-มา-ตรัน ไท-เกอร์", th: "เสือโคร่งสุมาตรา", tip: "เสือโคร่งขนาดเล็กที่สุดในโลก อาศัยในป่าเกาะสุมาตรา" },
+      "hawksbill turtle": { pos: "n.", pron: "ฮอว์กส์-บิล เทอร์-เทิล", th: "เต่ากระ", tip: "เต่าทะเลปากงุ้มเหมือนเหยี่ยว (hawk) อาศัยตามแนวปะการัง ถูกล่าเอากระดอง" },
+      "golden poison frog": { pos: "n.", pron: "โกล-เดน พอย-ซัน ฟร็อก", th: "กบลูกศรพิษสีทอง", tip: "กบตัวเล็กสีเหลืองทองที่มีพิษร้ายแรงที่สุดในโลก อยู่ในป่าฝนโคลอมเบีย" },
+
+      // AI & Tech Vocab
+      "innovation": { pos: "n.", pron: "อิน-โน-เว-ชัน", th: "นวัตกรรม / สิ่งประดิษฐ์ใหม่", tip: "จำ: In-no-va (Nova = ใหม่) = สิ่งใหม่ที่ไม่เคยมีมาก่อน" },
+      "digital footprint": { pos: "n.", pron: "ดิจิ-ทัล ฟุต-พรินท์", th: "ร่องรอยดิจิทัล (ประวัติออนไลน์)", tip: "จำ: Footprint = รอยเท้า สิ่งที่โพสต์ คอมเมนต์ แชร์ จะทิ้งรอยไว้ในเน็ต" },
+      "facial recognition": { pos: "n.", pron: "เฟ-เชียล เร็ก-ค็อก-นิ-ชัน", th: "ระบบจดจำใบหน้า", tip: "จำ: Face (หน้า) + Recognition (จำได้) = สแกนหน้าเข้าอาคาร/ปลดล็อกมือถือ" },
+      "voice recognition": { pos: "n.", pron: "วอยซ์ เร็ก-ค็อก-นิ-ชัน", th: "ระบบจดจำเสียงพูด", tip: "จำ: Voice (เสียง) + Recognition (จำได้) = สั่งงานลำโพงอัจฉริยะด้วยเสียง" },
+      "artificial intelligence": { pos: "n.", pron: "อาร์-ทิ-ฟิ-เชียล อิน-เทล-ลิ-เจนซ์", th: "ปัญญาประดิษฐ์ (AI)", tip: "เทคโนโลยีที่ทำให้คอมพิวเตอร์คิด วิเคราะห์ และเรียนรู้ได้เหมือนมนุษย์" },
+      "chatbot": { pos: "n.", pron: "แชท-บอท", th: "แชทบอท (โปรแกรมตอบแชทอัตโนมัติ)", tip: "จำ: Chat (คุย) + Bot (หุ่นยนต์) = โปรแกรมตอบคำถามลูกค้าอัตโนมัติบนเว็บ" },
+      "consent": { pos: "n.", pron: "คอน-เซนท์", th: "การยินยอม / การขออนุญาต", tip: "จำ: ก่อนจะเอารูปหรือข้อมูลส่วนตัวเราไปใช้ ต้องขอ Consent (ความยินยอม) ก่อน" },
+      "misinformation": { pos: "n.", pron: "มิส-อิน-ฟอร์-เม-ชัน", th: "ข้อมูลเท็จ / ข่าวปลอม", tip: "จำ: Mis (ผิดพลาด) + Information (ข้อมูล) = ข้อมูลที่ผิดหรือไม่เป็นความจริง" },
+
+      // Pros & Cons Phrases
+      "saves time": { pos: "v.", pron: "เซฟส์ ไทม์", th: "ช่วยประหยัดเวลา" },
+      "works 24/7": { pos: "v.", pron: "เวิร์กส์ ทเวน-ตี้-โฟร์ เซ-เวน", th: "ทำงานได้ตลอด 24 ชั่วโมง 7 วัน" },
+      "privacy problems": { pos: "n.", pron: "ไพร-วะ-ซี พรอบ-เบลิมส์", th: "ปัญหาความเป็นส่วนตัว" },
+      "ethical problems": { pos: "n.", pron: "เอ-ธิ-คอล พรอบ-เบลิมส์", th: "ปัญหาด้านจริยธรรม (ถูกหรือผิด)" },
+      "too much dependence": { pos: "n.", pron: "ทู มัช ดิ-เพน-เดนซ์", th: "การพึ่งพาเทคโนโลยีมากเกินไป" },
+      "replace some jobs": { pos: "v.", pron: "รี-เพลส ซัม จ็อบส์", th: "อาจเข้ามาแทนที่บางอาชีพ" },
+      "make mistakes": { pos: "v.", pron: "เมก มิส-เทกส์", th: "สามารถทำผิดพลาดได้" },
+      "daily life": { pos: "n.", pron: "เด-ลี ไลฟ์", th: "ชีวิตประจำวัน" },
+      "coral reefs": { pos: "n.", pron: "คอ-รัล รีฟส์", th: "แนวปะการัง" },
+      "bamboo forests": { pos: "n.", pron: "แบม-บู ฟอ-เรสต์ส", th: "ป่าไผ่" },
+      "climate change": { pos: "n.", pron: "ไคล-เมท เชนจ์", th: "การเปลี่ยนแปลงสภาพภูมิอากาศ" },
+      "illegal hunting": { pos: "n.", pron: "อิล-ลี-กัล ฮัน-ทิง", th: "การล่าสัตว์ผิดกฎหมาย" },
+      "natural home": { pos: "n.", pron: "แนช-เชอ-รัล โฮม", th: "บ้านตามธรรมชาติ" },
+      "medical images": { pos: "n.", pron: "เม-ดิ-คัล อิม-เมจ-เจส", th: "ภาพถ่ายทางการแพทย์" },
+      "smart speaker": { pos: "n.", pron: "สมาร์ท สปีก-เกอร์", th: "ลำโพงอัจฉริยะ" },
+      "social media": { pos: "n.", pron: "โซ-เชียล มี-เดีย", th: "สื่อสังคมออนไลน์" },
+      "online history": { pos: "n.", pron: "ออน-ไลน์ ฮิส-ทอ-รี", th: "ประวัติการใช้งานออนไลน์" },
+      "cut down": { pos: "v.", pron: "คัท ดาวน์", th: "ตัดโค่น (ต้นไม้)" },
+
+      // General English Words used in all 28 questions & choices
+      "a": { pos: "art.", pron: "อะ", th: "หนึ่ง / อันหนึ่ง" },
+      "about": { pos: "prep.", pron: "อะ-เบาท์", th: "เกี่ยวกับ" },
+      "access": { pos: "n./v.", pron: "แอ็ก-เซส", th: "การเข้าถึง / เข้าใช้งาน" },
+      "account": { pos: "n.", pron: "อะ-เคานท์", th: "บัญชีผู้ใช้" },
+      "accurate": { pos: "adj.", pron: "แอ็ก-คิว-เรท", th: "แม่นยำ / ถูกต้อง" },
+      "activities": { pos: "n.", pron: "แอก-ทิ-วิ-ทีส์", th: "กิจกรรมต่างๆ" },
+      "advantage": { pos: "n.", pron: "แอด-แวน-เทจ", th: "ข้อดี / ประโยชน์" },
+      "advantages": { pos: "n.", pron: "แอด-แวน-เทจ-เจส", th: "ข้อดีหลายอย่าง" },
+      "advertising": { pos: "n.", pron: "แอด-เวอร์-ไท-ซิง", th: "การโฆษณา" },
+      "africa": { pos: "n.", pron: "แอฟ-ริ-กา", th: "ทวีปแอฟริกา" },
+      "after": { pos: "prep.", pron: "อาฟ-เทอร์", th: "หลังจาก" },
+      "ai": { pos: "n.", pron: "เอ-ไอ", th: "ปัญญาประดิษฐ์" },
+      "all": { pos: "det.", pron: "ออล", th: "ทั้งหมด" },
+      "allowing": { pos: "v.", pron: "อะ-เลา-อิง", th: "อนุญาตให้" },
+      "allows": { pos: "v.", pron: "อะ-เลาส์", th: "อนุญาตให้ / ทำให้สามารถ" },
+      "almost": { pos: "adv.", pron: "ออล-โมสต์", th: "เกือบจะ" },
+      "always": { pos: "adv.", pron: "ออล-เวย์ส", th: "เสมอ / ตลอดเวลา" },
+      "america": { pos: "n.", pron: "อะ-เม-ริ-กา", th: "อเมริกา" },
+      "amphibian": { pos: "n.", pron: "แอม-ฟิ-เบียน", th: "สัตว์ครึ่งบกครึ่งน้ำ" },
+      "an": { pos: "art.", pron: "แอน", th: "หนึ่ง (นำหน้าสระ)" },
+      "analyze": { pos: "v.", pron: "แอน-นะ-ไลซ์", th: "วิเคราะห์" },
+      "and": { pos: "conj.", pron: "แอนด์", th: "และ" },
+      "animal": { pos: "n.", pron: "แอน-นิ-มอล", th: "สัตว์" },
+      "animals": { pos: "n.", pron: "แอน-นิ-มอลส์", th: "สัตว์ต่างๆ" },
+      "answer": { pos: "v./n.", pron: "แอน-เซอร์", th: "ตอบ / คำตอบ" },
+      "answers": { pos: "v.", pron: "แอน-เซอร์ส", th: "ตอบคำถาม" },
+      "any": { pos: "det.", pron: "เอน-นี", th: "ใดๆ" },
+      "anywhere": { pos: "adv.", pron: "เอน-นี-แวร์", th: "ที่ไหนก็ตาม" },
+      "ape": { pos: "n.", pron: "เอพ", th: "ลิงไม่มีหาง (เช่น อุรังอุตัง กอริลลา)" },
+      "app": { pos: "n.", pron: "แอป", th: "แอปพลิเคชัน" },
+      "appliances": { pos: "n.", pron: "อะ-ไพล-แอน-เซส", th: "เครื่องใช้ไฟฟ้าในบ้าน" },
+      "are": { pos: "v.", pron: "อาร์", th: "เป็น / อยู่ / คือ" },
+      "area": { pos: "n.", pron: "แอ-เรีย", th: "พื้นที่ / บริเวณ" },
+      "areas": { pos: "n.", pron: "แอ-เรียส์", th: "พื้นที่ต่างๆ" },
+      "around": { pos: "prep.", pron: "อะ-ราวด์", th: "รอบๆ / ประมาณ" },
+      "as": { pos: "prep.", pron: "แอส", th: "ในฐานะ / เช่น" },
+      "ask": { pos: "v.", pron: "อาสก์", th: "ขอ / ถาม" },
+      "at": { pos: "prep.", pron: "แอท", th: "ที่" },
+      "automatic": { pos: "adj.", pron: "ออ-โท-แม-ทิก", th: "อัตโนมัติ" },
+      "automatically": { pos: "adv.", pron: "ออ-โท-แม-ทิ-คัล-ลี", th: "โดยอัตโนมัติ" },
+      "available": { pos: "adj.", pron: "อะ-เว-ละ-เบิล", th: "พร้อมใช้งาน / ที่มีอยู่" },
+      "bad": { pos: "adj.", pron: "แบด", th: "แย่ / ไม่ดี" },
+      "be": { pos: "v.", pron: "บี", th: "เป็น / อยู่ / คือ" },
+      "beak": { pos: "n.", pron: "บีค", th: "จะงอยปาก (นก/เต่า)" },
+      "because": { pos: "conj.", pron: "บิ-คอส", th: "เพราะว่า" },
+      "become": { pos: "v.", pron: "บิ-คัม", th: "กลายเป็น" },
+      "becoming": { pos: "v.", pron: "บิ-คัม-มิง", th: "กำลังกลายเป็น" },
+      "before": { pos: "prep.", pron: "บิ-ฟอร์", th: "ก่อนที่" },
+      "being": { pos: "v.", pron: "บี-อิง", th: "กำลังถูก..." },
+      "believe": { pos: "v.", pron: "บิ-ลีฟ", th: "เชื่อ" },
+      "best": { pos: "adj.", pron: "เบสต์", th: "ดีที่สุด" },
+      "between": { pos: "prep.", pron: "บิ-ทวีน", th: "ระหว่าง" },
+      "big": { pos: "adj.", pron: "บิก", th: "ใหญ่" },
+      "bird": { pos: "n.", pron: "เบิร์ด", th: "นก" },
+      "bright": { pos: "adj.", pron: "ไบรท์", th: "สว่าง / สดใส" },
+      "building": { pos: "n.", pron: "บิล-ดิง", th: "อาคาร / ตึก" },
+      "buildings": { pos: "n.", pron: "บิล-ดิงส์", th: "อาคารต่างๆ" },
+      "but": { pos: "conj.", pron: "บัท", th: "แต่" },
+      "by": { pos: "prep.", pron: "บาย", th: "โดย" },
+      "called": { pos: "v.", pron: "คอลด์", th: "ถูกเรียกว่า" },
+      "camera": { pos: "n.", pron: "แคม-เมอ-รา", th: "กล้องถ่ายรูป" },
+      "can": { pos: "v.", pron: "แคน", th: "สามารถ" },
+      "cannot": { pos: "v.", pron: "แคน-นอท", th: "ไม่สามารถ" },
+      "cat": { pos: "n.", pron: "แคท", th: "แมว / สัตว์ตระกูลเสือ" },
+      "cause": { pos: "n./v.", pron: "คอส", th: "สาเหตุ / ก่อให้เกิด" },
+      "causes": { pos: "v.", pron: "คอส-เซส", th: "ก่อให้เกิด" },
+      "checking": { pos: "v.", pron: "เช็ก-กิง", th: "การตรวจสอบ" },
+      "claims": { pos: "v.", pron: "เคลมส์", th: "อ้างว่า" },
+      "clearly": { pos: "adv.", pron: "เคลียร์-ลี", th: "อย่างชัดเจน" },
+      "cold": { pos: "adj.", pron: "โคลด์", th: "หนาวเย็น" },
+      "collects": { pos: "v.", pron: "คอล-เลกต์ส", th: "เก็บรวบรวม" },
+      "colombia": { pos: "n.", pron: "โค-ลอม-เบีย", th: "ประเทศโคลอมเบีย" },
+      "color": { pos: "n.", pron: "คัล-เลอร์", th: "สี" },
+      "comment": { pos: "n.", pron: "คอม-เมนท์", th: "ความคิดเห็น" },
+      "common": { pos: "adj.", pron: "คอม-มอน", th: "พบได้ทั่วไป / ธรรมดา" },
+      "communicating": { pos: "v.", pron: "คอม-มิว-นิ-เค-ทิง", th: "กำลังสื่อสาร" },
+      "communication": { pos: "n.", pron: "คอม-มิว-นิ-เค-ชัน", th: "การสื่อสาร" },
+      "company": { pos: "n.", pron: "คัม-พะ-นี", th: "บริษัท" },
+      "completely": { pos: "adv.", pron: "คอม-พลีท-ลี", th: "อย่างสมบูรณ์ / ทั้งหมด" },
+      "computer": { pos: "n.", pron: "คอม-พิว-เทอร์", th: "คอมพิวเตอร์" },
+      "concern": { pos: "n.", pron: "คอน-เซิร์น", th: "ความกังวล" },
+      "conservation": { pos: "n.", pron: "คอน-เซอร์-เว-ชัน", th: "การอนุรักษ์" },
+      "considered": { pos: "v.", pron: "คอน-ซิ-เดอร์ด", th: "ถูกถือว่าเป็น" },
+      "control": { pos: "v.", pron: "คอน-โทรล", th: "ควบคุม" },
+      "cost": { pos: "v./n.", pron: "คอสต์", th: "มีค่าใช้จ่าย / ราคา" },
+      "creates": { pos: "v.", pron: "ครี-เอทส์", th: "สร้างสรรค์" },
+      "customer": { pos: "n.", pron: "คัส-โท-เมอร์", th: "ลูกค้า" },
+      "customers": { pos: "n.", pron: "คัส-โท-เมอร์ส", th: "ลูกค้าหลายคน" },
+      "danger": { pos: "n.", pron: "เดน-เจอร์", th: "อันตราย" },
+      "data": { pos: "n.", pron: "เด-ตา", th: "ข้อมูล" },
+      "day": { pos: "n.", pron: "เดย์", th: "วัน" },
+      "decision": { pos: "n.", pron: "ดิ-ซิ-ชัน", th: "การตัดสินใจ" },
+      "dependence": { pos: "n.", pron: "ดิ-เพน-เดนซ์", th: "การพึ่งพา" },
+      "describes": { pos: "v.", pron: "ดิ-สไครบส์", th: "อธิบาย / บรรยาย" },
+      "destroyed": { pos: "v.", pron: "ดิ-สทรอยด์", th: "ถูกทำลาย" },
+      "destruction": { pos: "n.", pron: "ดิ-สทรัก-ชัน", th: "การทำลายล้าง" },
+      "develops": { pos: "v.", pron: "ดิ-เวล-ลอปส์", th: "พัฒนา" },
+      "different": { pos: "adj.", pron: "ดิฟ-เฟอ-เรนท์", th: "แตกต่างกัน" },
+      "difficult": { pos: "adj.", pron: "ดิฟ-ฟิ-คัลท์", th: "ยาก" },
+      "disadvantage": { pos: "n.", pron: "ดิส-แอด-แวน-เทจ", th: "ข้อเสีย / จุดอ่อน" },
+      "disappears": { pos: "v.", pron: "ดิส-อะ-เพียร์ส", th: "หายไป" },
+      "diseases": { pos: "n.", pron: "ดิ-ซีส-เซส", th: "โรคภัยไข้เจ็บ" },
+      "do": { pos: "v.", pron: "ดู", th: "ทำ" },
+      "doctors": { pos: "n.", pron: "ด็อก-เทอร์ส", th: "แพทย์ / หมอ" },
+      "does": { pos: "v.", pron: "ดัส", th: "ทำ (คำกริยาช่วย)" },
+      "during": { pos: "prep.", pron: "ดิว-ริง", th: "ในระหว่าง" },
+      "each": { pos: "det.", pron: "อีช", th: "แต่ละ" },
+      "earth": { pos: "n.", pron: "เอิร์ธ", th: "โลก" },
+      "easier": { pos: "adj.", pron: "อี-ซิ-เออร์", th: "ง่ายขึ้น" },
+      "easily": { pos: "adv.", pron: "อี-ซิ-ลี", th: "อย่างง่ายดาย" },
+      "ecosystem": { pos: "n.", pron: "อี-โค-ซิส-เทม", th: "ระบบนิเวศ" },
+      "employees": { pos: "n.", pron: "เอ็ม-พลอย-ยีส์", th: "พนักงาน" },
+      "enter": { pos: "v.", pron: "เอน-เทอร์", th: "เข้าไปใน" },
+      "entrance": { pos: "n.", pron: "เอน-ทรานซ์", th: "ทางเข้า" },
+      "environment": { pos: "n.", pron: "เอ็น-ไว-รอน-เมนท์", th: "สิ่งแวดล้อม" },
+      "errors": { pos: "n.", pron: "เออ-เรอร์ส", th: "ข้อผิดพลาด" },
+      "ethical": { pos: "adj.", pron: "เอ-ธิ-คอล", th: "ทางจริยธรรม" },
+      "even": { pos: "adv.", pron: "อี-เวน", th: "แม้กระทั่ง" },
+      "every": { pos: "det.", pron: "เอฟ-วรี", th: "ทุกๆ" },
+      "example": { pos: "n.", pron: "เอ็ก-แซม-เพิล", th: "ตัวอย่าง" },
+      "expensive": { pos: "adj.", pron: "เอ็กซ์-เพน-ซิฟ", th: "ราคาแพง" },
+      "explaining": { pos: "v.", pron: "เอ็กซ์-เพลน-นิง", th: "การอธิบาย" },
+      "faces": { pos: "n.", pron: "เฟส-เซส", th: "ใบหน้า" },
+      "factory": { pos: "n.", pron: "แฟก-ทอ-รี", th: "โรงงาน" },
+      "fair": { pos: "adj.", pron: "แฟร์", th: "ยุติธรรม" },
+      "fake": { pos: "adj.", pron: "เฟก", th: "ปลอม" },
+      "false": { pos: "adj.", pron: "ฟอลส์", th: "เท็จ / ไม่จริง" },
+      "famous": { pos: "adj.", pron: "เฟ-มัส", th: "มีชื่อเสียง" },
+      "farms": { pos: "n.", pron: "ฟาร์มส์", th: "ฟาร์ม / พื้นที่เกษตร" },
+      "fast": { pos: "adj./adv.", pron: "ฟาสต์", th: "เร็ว" },
+      "faster": { pos: "adv.", pron: "ฟาส-เทอร์", th: "เร็วขึ้น" },
+      "features": { pos: "n.", pron: "ฟี-เจอร์ส", th: "คุณสมบัติ / ฟีเจอร์" },
+      "few": { pos: "det.", pron: "ฟิว", th: "น้อย / ไม่กี่..." },
+      "find": { pos: "v.", pron: "ไฟนด์", th: "ค้นหา / พบ" },
+      "first": { pos: "adv.", pron: "เฟิร์สต์", th: "ก่อน / อันดับแรก" },
+      "flying": { pos: "adj.", pron: "ฟลาย-อิง", th: "ที่บินได้" },
+      "food": { pos: "n.", pron: "ฟู้ด", th: "อาหาร" },
+      "for": { pos: "prep.", pron: "ฟอร์", th: "สำหรับ / เพื่อ" },
+      "forest": { pos: "n.", pron: "ฟอ-เรสต์", th: "ป่าไม้" },
+      "forests": { pos: "n.", pron: "ฟอ-เรสต์ส", th: "ป่าไม้ต่างๆ" },
+      "found": { pos: "v.", pron: "เฟาด์", th: "ถูกพบ" },
+      "from": { pos: "prep.", pron: "ฟรอม", th: "จาก" },
+      "fur": { pos: "n.", pron: "เฟอร์", th: "ขนสัตว์" },
+      "gate": { pos: "n.", pron: "เกท", th: "ประตูทางเข้า" },
+      "good": { pos: "adj.", pron: "กูด", th: "ดี" },
+      "group": { pos: "n.", pron: "กรุ๊ป", th: "กลุ่ม" },
+      "groups": { pos: "n.", pron: "กรุ๊ปส์", th: "หลายกลุ่ม" },
+      "hard": { pos: "adj.", pron: "ฮาร์ด", th: "ยาก" },
+      "has": { pos: "v.", pron: "แฮส", th: "มี" },
+      "have": { pos: "v.", pron: "แฮฟ", th: "มี" },
+      "healthcare": { pos: "n.", pron: "เฮลธ์-แคร์", th: "การดูแลสุขภาพ / การแพทย์" },
+      "help": { pos: "v.", pron: "เฮลป์", th: "ช่วย" },
+      "helps": { pos: "v.", pron: "เฮลป์ส", th: "ช่วย" },
+      "high": { pos: "adj.", pron: "ไฮ", th: "สูง" },
+      "history": { pos: "n.", pron: "ฮิส-ทอ-รี", th: "ประวัติ" },
+      "home": { pos: "n.", pron: "โฮม", th: "บ้าน" },
+      "horn": { pos: "n.", pron: "ฮอร์น", th: "นอ / เขา" },
+      "hospital": { pos: "n.", pron: "ฮอส-พิ-ทัล", th: "โรงพยาบาล" },
+      "hours": { pos: "n.", pron: "เอา-เออร์ส", th: "ชั่วโมง" },
+      "how": { pos: "adv.", pron: "ฮาว", th: "อย่างไร" },
+      "human": { pos: "n./adj.", pron: "ฮิว-แมน", th: "มนุษย์" },
+      "humans": { pos: "n.", pron: "ฮิว-แมนส์", th: "มนุษย์หลายคน" },
+      "hunt": { pos: "v.", pron: "ฮันท์", th: "ล่าสัตว์" },
+      "hunted": { pos: "v.", pron: "ฮัน-เท็ด", th: "ถูกล่า" },
+      "hunters": { pos: "n.", pron: "ฮัน-เทอร์ส", th: "นายพราน / นักล่าสัตว์" },
+      "identify": { pos: "v.", pron: "ไอ-เดน-ทิ-ไฟ", th: "ระบุตัวตน / แยกแยะ" },
+      "if": { pos: "conj.", pron: "อิฟ", th: "ถ้าหาก" },
+      "illegally": { pos: "adv.", pron: "อิล-ลี-กัล-ลี", th: "อย่างผิดกฎหมาย" },
+      "improves": { pos: "v.", pron: "อิม-พรูฟส์", th: "พัฒนาให้ดีขึ้น" },
+      "in": { pos: "prep.", pron: "อิน", th: "ใน" },
+      "including": { pos: "prep.", pron: "อิน-คลูด-ดิง", th: "รวมถึง" },
+      "individuals": { pos: "n.", pron: "อิน-ดิ-วิ-จวลส์", th: "ตัว / บุคคล (แต่ละตัว)" },
+      "indonesia": { pos: "n.", pron: "อิน-โด-นี-เซีย", th: "ประเทศอินโดนีเซีย" },
+      "information": { pos: "n.", pron: "อิน-ฟอร์-เม-ชัน", th: "ข้อมูล" },
+      "instant": { pos: "adj.", pron: "อิน-สแตนท์", th: "ทันทีทันใด" },
+      "into": { pos: "prep.", pron: "อิน-ทู", th: "เข้าไปใน" },
+      "is": { pos: "v.", pron: "อิส", th: "เป็น / อยู่ / คือ" },
+      "island": { pos: "n.", pron: "ไอ-แลนด์", th: "เกาะ" },
+      "it": { pos: "pron.", pron: "อิท", th: "มัน" },
+      "its": { pos: "det.", pron: "อิทส์", th: "ของมัน" },
+      "java": { pos: "n.", pron: "จา-วา", th: "เกาะชวา" },
+      "jobs": { pos: "n.", pron: "จ็อบส์", th: "งาน / อาชีพ" },
+      "kill": { pos: "v.", pron: "คิล", th: "ฆ่า" },
+      "kind": { pos: "n.", pron: "ไคนด์", th: "ชนิด / ประเภท" },
+      "known": { pos: "v.", pron: "โนน", th: "เป็นที่รู้จักกันว่า" },
+      "languages": { pos: "n.", pron: "แลง-กวิจ-เจส", th: "ภาษาต่างๆ" },
+      "large": { pos: "adj.", pron: "ลาร์จ", th: "ขนาดใหญ่" },
+      "largest": { pos: "adj.", pron: "ลาร์จ-เจสต์", th: "ใหญ่ที่สุด" },
+      "learn": { pos: "v.", pron: "เลิร์น", th: "เรียนรู้" },
+      "left": { pos: "adj.", pron: "เลฟท์", th: "ที่เหลืออยู่" },
+      "less": { pos: "adv.", pron: "เลส", th: "น้อยลง" },
+      "life": { pos: "n.", pron: "ไลฟ์", th: "ชีวิต" },
+      "like": { pos: "prep.", pron: "ไลก์", th: "เหมือนกับ / เช่น" },
+      "live": { pos: "v.", pron: "ลิฟ", th: "อาศัยอยู่" },
+      "lives": { pos: "v.", pron: "ลิฟส์", th: "อาศัยอยู่" },
+      "living": { pos: "v.", pron: "ลิฟ-วิง", th: "ที่อาศัยอยู่" },
+      "location": { pos: "n.", pron: "โล-เค-ชัน", th: "ตำแหน่งที่ตั้ง" },
+      "long": { pos: "adj.", pron: "ลอง", th: "ยาว" },
+      "losing": { pos: "v.", pron: "ลูส-ซิง", th: "กำลังสูญเสีย" },
+      "lot": { pos: "n.", pron: "ลอท", th: "จำนวนมาก" },
+      "machine": { pos: "n.", pron: "มะ-ชีน", th: "เครื่องจักร" },
+      "main": { pos: "adj.", pron: "เมน", th: "หลัก / สำคัญที่สุด" },
+      "make": { pos: "v.", pron: "เมก", th: "ทำ / สร้าง" },
+      "makes": { pos: "v.", pron: "เมกส์", th: "ทำให้" },
+      "many": { pos: "det.", pron: "เม-นี", th: "จำนวนมาก" },
+      "may": { pos: "v.", pron: "เมย์", th: "อาจจะ" },
+      "medical": { pos: "adj.", pron: "เม-ดิ-คัล", th: "ทางการแพทย์" },
+      "midnight": { pos: "n.", pron: "มิด-ไนท์", th: "เที่ยงคืน" },
+      "mistakes": { pos: "n.", pron: "มิส-เทกส์", th: "ข้อผิดพลาด" },
+      "money": { pos: "n.", pron: "มัน-นี", th: "เงิน" },
+      "more": { pos: "adv.", pron: "มอร์", th: "มากขึ้น" },
+      "most": { pos: "adv.", pron: "โมสต์", th: "มากที่สุด" },
+      "mountains": { pos: "n.", pron: "เมาน์-เทนส์", th: "ภูเขา" },
+      "must": { pos: "v.", pron: "มัสท์", th: "ต้อง" },
+      "natural": { pos: "adj.", pron: "แนช-เชอ-รัล", th: "ตามธรรมชาติ" },
+      "need": { pos: "v.", pron: "นีด", th: "ต้องการ / จำเป็นต้อง" },
+      "needs": { pos: "v.", pron: "นีดส์", th: "ต้องการ" },
+      "never": { pos: "adv.", pron: "เน-เวอร์", th: "ไม่เคย" },
+      "new": { pos: "adj.", pron: "นิว", th: "ใหม่" },
+      "news": { pos: "n.", pron: "นิวส์", th: "ข่าว" },
+      "night": { pos: "n.", pron: "ไนท์", th: "กลางคืน" },
+      "no": { pos: "det.", pron: "โน", th: "ไม่มี" },
+      "north": { pos: "n.", pron: "นอร์ธ", th: "ทิศเหนือ" },
+      "not": { pos: "adv.", pron: "นอท", th: "ไม่" },
+      "number": { pos: "n.", pron: "นัม-เบอร์", th: "จำนวน" },
+      "ocean": { pos: "n.", pron: "โอ-ชัน", th: "มหาสมุทร" },
+      "of": { pos: "prep.", pron: "ออฟ", th: "ของ" },
+      "often": { pos: "adv.", pron: "ออฟ-เฟิน", th: "บ่อยครั้ง" },
+      "on": { pos: "prep.", pron: "ออน", th: "บน" },
+      "one": { pos: "num.", pron: "วัน", th: "หนึ่ง" },
+      "online": { pos: "adj./adv.", pron: "ออน-ไลน์", th: "ออนไลน์" },
+      "only": { pos: "adv.", pron: "โอน-ลี", th: "เท่านั้น / เพียงแค่" },
+      "or": { pos: "conj.", pron: "ออร์", th: "หรือ" },
+      "orange": { pos: "adj.", pron: "ออ-เรนจ์", th: "สีส้ม" },
+      "other": { pos: "adj.", pron: "อัธ-เธอร์", th: "อื่นๆ" },
+      "own": { pos: "adj.", pron: "โอน", th: "ของตัวเอง" },
+      "part": { pos: "n.", pron: "พาร์ท", th: "ส่วนหนึ่ง" },
+      "patients": { pos: "n.", pron: "เพ-เชินท์ส", th: "ผู้ป่วย / คนไข้" },
+      "people": { pos: "n.", pron: "พี-เพิล", th: "ผู้คน" },
+      "permission": { pos: "n.", pron: "เพอร์-มิช-ชัน", th: "การอนุญาต" },
+      "person": { pos: "n.", pron: "เพอร์-ซัน", th: "บุคคล / คน" },
+      "personal": { pos: "adj.", pron: "เพอร์-ซะ-นัล", th: "ส่วนตัว" },
+      "photo": { pos: "n.", pron: "โฟ-โท", th: "รูปถ่าย" },
+      "photograph": { pos: "n.", pron: "โฟ-โท-กราฟ", th: "ภาพถ่าย" },
+      "poisonous": { pos: "adj.", pron: "พอย-ซะ-นัส", th: "มีพิษ" },
+      "population": { pos: "n.", pron: "พอพ-พิว-เล-ชัน", th: "ประชากร" },
+      "possible": { pos: "adj.", pron: "พอส-ซิ-เบิล", th: "ที่เป็นไปได้" },
+      "post": { pos: "n./v.", pron: "โพสต์", th: "โพสต์" },
+      "privacy": { pos: "n.", pron: "ไพร-วะ-ซี", th: "ความเป็นส่วนตัว" },
+      "problem": { pos: "n.", pron: "พรอบ-เบลิม", th: "ปัญหา" },
+      "problems": { pos: "n.", pron: "พรอบ-เบลิมส์", th: "ปัญหาต่างๆ" },
+      "process": { pos: "n.", pron: "โพร-เซส", th: "กระบวนการ" },
+      "program": { pos: "n.", pron: "โพร-แกรม", th: "โปรแกรม" },
+      "protect": { pos: "v.", pron: "โพร-เทกท์", th: "ปกป้อง" },
+      "protected": { pos: "adj.", pron: "โพร-เทก-เท็ด", th: "ได้รับการคุ้มครอง" },
+      "questions": { pos: "n.", pron: "เควส-ชันส์", th: "คำถามต่างๆ" },
+      "quickly": { pos: "adv.", pron: "ควิก-ลี", th: "อย่างรวดเร็ว" },
+      "rainforest": { pos: "n.", pron: "เรน-ฟอ-เรสต์", th: "ป่าดิบชื้น" },
+      "receive": { pos: "v.", pron: "ริ-ซีฟ", th: "ได้รับ" },
+      "recognise": { pos: "v.", pron: "เร็ก-ค็อก-ไนซ์", th: "จดจำ / แยกแยะได้" },
+      "recognize": { pos: "v.", pron: "เร็ก-ค็อก-ไนซ์", th: "จดจำ / แยกแยะได้" },
+      "remain": { pos: "v.", pron: "ริ-เมน", th: "หลงเหลืออยู่" },
+      "replace": { pos: "v.", pron: "รี-เพลส", th: "แทนที่" },
+      "replies": { pos: "n.", pron: "ริ-ไพลส์", th: "การตอบกลับ" },
+      "reptile": { pos: "n.", pron: "เรพ-ไทล์", th: "สัตว์เลื้อยคลาน" },
+      "respond": { pos: "v.", pron: "ริ-สปอนด์", th: "ตอบสนอง / ตอบกลับ" },
+      "rest": { pos: "n./v.", pron: "เรสต์", th: "พักผ่อน" },
+      "right": { pos: "adj.", pron: "ไรท์", th: "ถูกต้อง" },
+      "risk": { pos: "n.", pron: "ริสก์", th: "ความเสี่ยง" },
+      "risks": { pos: "n.", pron: "ริสก์ส", th: "ความเสี่ยงต่างๆ" },
+      "robots": { pos: "n.", pron: "โร-บอทส์", th: "หุ่นยนต์" },
+      "russia": { pos: "n.", pron: "รัส-เซีย", th: "ประเทศรัสเซีย" },
+      "said": { pos: "v.", pron: "เซด", th: "พูดว่า" },
+      "same": { pos: "adj.", pron: "เซม", th: "เหมือนกัน" },
+      "saves": { pos: "v.", pron: "เซฟส์", th: "ช่วยประหยัด" },
+      "say": { pos: "v.", pron: "เซย์", th: "พูด" },
+      "scanning": { pos: "v.", pron: "สแกน-นิง", th: "การสแกน" },
+      "school": { pos: "n.", pron: "สกูล", th: "โรงเรียน" },
+      "scientists": { pos: "n.", pron: "ไซ-เอน-ทิสต์ส", th: "นักวิทยาศาสตร์" },
+      "sea": { pos: "n.", pron: "ซี", th: "ทะเล" },
+      "seen": { pos: "v.", pron: "ซีน", th: "เคยเห็น" },
+      "sell": { pos: "v.", pron: "เซลล์", th: "ขาย" },
+      "share": { pos: "v.", pron: "แชร์", th: "แบ่งปัน / แชร์" },
+      "shares": { pos: "v.", pron: "แชร์ส", th: "แชร์" },
+      "shell": { pos: "n.", pron: "เชลล์", th: "กระดอง / เปลือก" },
+      "shows": { pos: "v.", pron: "โชว์ส", th: "แสดงให้เห็น" },
+      "single": { pos: "adj.", pron: "ซิง-เกิล", th: "เดี่ยว / อันเดียว" },
+      "skin": { pos: "n.", pron: "สกิน", th: "ผิวหนัง" },
+      "small": { pos: "adj.", pron: "สมอลล์", th: "เล็ก" },
+      "smallest": { pos: "adj.", pron: "สมอล-เลสต์", th: "เล็กที่สุด" },
+      "smartphone": { pos: "n.", pron: "สมาร์ท-โฟน", th: "สมาร์ทโฟน" },
+      "so": { pos: "conj.", pron: "โซ", th: "ดังนั้น" },
+      "some": { pos: "det.", pron: "ซัม", th: "บางส่วน / บางคน" },
+      "something": { pos: "pron.", pron: "ซัม-ธิง", th: "บางสิ่งบางอย่าง" },
+      "space": { pos: "n.", pron: "สเปซ", th: "พื้นที่" },
+      "speak": { pos: "v.", pron: "สปีก", th: "พูด" },
+      "spotted": { pos: "adj.", pron: "สปอต-เท็ด", th: "มีลายจุด" },
+      "story": { pos: "n.", pron: "สตอ-รี", th: "เรื่องราว" },
+      "students": { pos: "n.", pron: "สทิว-เดนท์ส", th: "นักเรียน" },
+      "studying": { pos: "v.", pron: "สตัด-ดี-อิง", th: "กำลังศึกษา" },
+      "such": { pos: "det.", pron: "ซัช", th: "เช่น" },
+      "sumatra": { pos: "n.", pron: "สุ-มา-ตรา", th: "เกาะสุมาตรา" },
+      "support": { pos: "n./v.", pron: "ซัพ-พอร์ท", th: "การสนับสนุน / ช่วยเหลือ" },
+      "system": { pos: "n.", pron: "ซิส-เทม", th: "ระบบ" },
+      "tasks": { pos: "n.", pron: "ทาสก์ส", th: "งานต่างๆ" },
+      "technology": { pos: "n.", pron: "เทก-โน-โล-จี", th: "เทคโนโลยี" },
+      "that": { pos: "conj./pron.", pron: "แดท", th: "ที่ / ว่า / นั่น" },
+      "the": { pos: "art.", pron: "เดอะ", th: "(คำนำหน้านามชี้เฉพาะ)" },
+      "their": { pos: "det.", pron: "แดร์", th: "ของพวกเขา / ของพวกมัน" },
+      "these": { pos: "det.", pron: "ดีส", th: "เหล่านี้" },
+      "they": { pos: "pron.", pron: "เดย์", th: "พวกเขา / พวกมัน" },
+      "thinking": { pos: "n.", pron: "ธิง-กิง", th: "การคิด" },
+      "this": { pos: "det.", pron: "ดิส", th: "นี้" },
+      "thoughts": { pos: "n.", pron: "ธอทส์", th: "ความคิด" },
+      "thousands": { pos: "n.", pron: "เธา-แซนด์ส", th: "หลายพันคน" },
+      "threatened": { pos: "adj.", pron: "เธรท-เทินด์", th: "ถูกคุกคาม" },
+      "time": { pos: "n.", pron: "ไทม์", th: "เวลา" },
+      "tiny": { pos: "adj.", pron: "ไท-นี", th: "เล็กจิ๋ว" },
+      "to": { pos: "prep.", pron: "ทู", th: "เพื่อ / ถึง / ไปยัง" },
+      "too": { pos: "adv.", pron: "ทู", th: "มากเกินไป" },
+      "tools": { pos: "n.", pron: "ทูลส์", th: "เครื่องมือ" },
+      "toxic": { pos: "adj.", pron: "ทอก-ซิก", th: "มีพิษร้ายแรง" },
+      "translate": { pos: "v.", pron: "ทรานส์-เลท", th: "แปลภาษา" },
+      "trees": { pos: "n.", pron: "ทรีส์", th: "ต้นไม้" },
+      "true": { pos: "adj.", pron: "ทรู", th: "จริง" },
+      "type": { pos: "n.", pron: "ไทป์", th: "ชนิด / ประเภท" },
+      "understand": { pos: "v.", pron: "อัน-เดอร์-สแตนด์", th: "เข้าใจ" },
+      "untrue": { pos: "adj.", pron: "อัน-ทรู", th: "ไม่เป็นความจริง" },
+      "use": { pos: "v.", pron: "ยูส", th: "ใช้" },
+      "used": { pos: "v.", pron: "ยูสด์", th: "ถูกใช้" },
+      "user": { pos: "n.", pron: "ยูส-เซอร์", th: "ผู้ใช้งาน" },
+      "uses": { pos: "v.", pron: "ยูส-เซส", th: "ใช้" },
+      "using": { pos: "v.", pron: "ยูส-ซิง", th: "โดยใช้" },
+      "very": { pos: "adv.", pron: "เว-รี", th: "มาก" },
+      "video": { pos: "n.", pron: "วิ-ดิ-โอ", th: "วิดีโอ" },
+      "visit": { pos: "v.", pron: "วิ-ซิท", th: "เข้าชม" },
+      "wants": { pos: "v.", pron: "วอนท์ส", th: "ต้องการ" },
+      "water": { pos: "n.", pron: "วอ-เทอร์", th: "น้ำ" },
+      "website": { pos: "n.", pron: "เว็บ-ไซต์", th: "เว็บไซต์" },
+      "what": { pos: "pron.", pron: "วอท", th: "อะไร" },
+      "when": { pos: "conj.", pron: "เว็น", th: "เมื่อ" },
+      "which": { pos: "pron.", pron: "วิช", th: "อันไหน / ข้อใด" },
+      "who": { pos: "pron.", pron: "ฮู", th: "ผู้ซึ่ง / ใคร" },
+      "wild": { pos: "n./adj.", pron: "ไวลด์", th: "ป่า / ธรรมชาติ" },
+      "will": { pos: "v.", pron: "วิล", th: "จะ" },
+      "wings": { pos: "n.", pron: "วิงส์", th: "ปีก" },
+      "with": { pos: "prep.", pron: "วิธ", th: "กับ / ด้วย" },
+      "without": { pos: "prep.", pron: "วิธ-เอาท์", th: "โดยปราศจาก / โดยไม่" },
+      "work": { pos: "v./n.", pron: "เวิร์ก", th: "ทำงาน / งาน" },
+      "workers": { pos: "n.", pron: "เวิร์ก-เกอร์ส", th: "คนงาน / พนักงาน" },
+      "works": { pos: "v.", pron: "เวิร์กส์", th: "ทำงาน" },
+      "world": { pos: "n.", pron: "เวิลด์", th: "โลก" },
+      "wrong": { pos: "adj.", pron: "รอง", th: "ผิด" },
+      "yellow": { pos: "adj.", pron: "เยล-โล", th: "สีเหลือง" },
+      "you": { pos: "pron.", pron: "ยู", th: "คุณ" },
+      "your": { pos: "det.", pron: "ยัวร์", th: "ของคุณ" }
+    };
+
+    /* =========================================================
+       2. EXAM QUESTION BANK (28 Questions — 7 per Category)
+       STRICT ANTI-GUESSING: All 4 choices per question have equal
+       length, identical grammar, and plausible distractors.
+       ========================================================= */
+    const CATEGORY_META = {
+      "animals-vocab": {
+        name: "Endangered Animals Vocabulary",
+        short: "Endangered Vocab",
+        advice: "ทบทวนความต่างของคำที่ใกล้เคียงกัน เช่น Poaching vs Overhunting, Habitat vs Habitat loss และ Extinct vs Rare"
+      },
+      "animals-list": {
+        name: "Endangered Animals List",
+        short: "Animals List",
+        advice: "ทบทวนจุดเด่นและถิ่นที่อยู่ของสัตว์ทั้ง 8 ชนิดในคลังคำศัพท์ เช่น Amur leopard (เขตหนาว), Javan Rhino (นอเดียว), Hawksbill turtle (แนวปะการัง)"
+      },
+      "ai-vocab": {
+        name: "AI & Technology Vocabulary",
+        short: "AI & Tech Vocab",
+        advice: "ทบทวนคำศัพท์เทคโนโลยีทั้ง 8 คำ โดยเฉพาะ Consent (การยินยอม), Digital Footprint (ประวัติออนไลน์) และ Chatbot vs AI"
+      },
+      "ai-proscons": {
+        name: "AI Pros & Cons",
+        short: "AI Pros & Cons",
+        advice: "ฝึกแยกสถานการณ์ว่าข้อใดคือข้อดี (Advantages/Pros) และข้อใดคือข้อเสีย/ความเสี่ยง (Disadvantages/Cons)"
+      }
+    };
+
+    const QUESTION_BANK = [
+      // ---------------- CATEGORY 1: ENDANGERED ANIMALS VOCABULARY (7) ----------------
+      {
+        id: "av1",
+        category: "animals-vocab",
+        stem: "Some people illegally hunt animals such as the Amur leopard to sell their fur. This is called _______.",
+        stemThai: "บางคนลักลอบล่าสัตว์อย่างผิดกฎหมาย เช่น เสือดาวอามูร์ เพื่อนำขนไปขาย การกระทำนี้เรียกว่า _______",
+        correctKey: "poaching",
+        options: [
+          { key: "poaching", text: "poaching", reason: "ถูกต้อง เพราะ Poaching หมายถึงการลักลอบล่าสัตว์อย่างผิดกฎหมาย (illegally hunt) เพื่อนำไปขาย" },
+          { key: "overhunting", text: "overhunting", reason: "Overhunting คือการล่าสัตว์มากเกินไปจนจำนวนลดลง แต่ไม่ได้เน้นคำว่า 'ผิดกฎหมายเพื่อขาย' เหมือน Poaching" },
+          { key: "deforestation", text: "deforestation", reason: "Deforestation คือการตัดไม้ทำลายป่า ไม่ใช่การล่าสัตว์" },
+          { key: "extinction", text: "extinction", reason: "Extinction คือการสูญพันธุ์ ซึ่งเป็นผลลัพธ์ ไม่ใช่ชื่อของการกระทำที่ล่าสัตว์" }
+        ],
+        memoryTip: "เจอคำว่า illegally hunt (ล่าผิดกฎหมาย) = ตอบ Poaching ทันที!"
+      },
+      {
+        id: "av2",
+        category: "animals-vocab",
+        stem: "When hunters kill too many animals in one area and the population drops fast, it is known as _______.",
+        stemThai: "เมื่อนักล่าฆ่าสัตว์มากเกินไปในพื้นที่หนึ่งจนจำนวนประชากรลดลงอย่างรวดเร็ว สิ่งนี้เรียกว่า _______",
+        correctKey: "overhunting",
+        options: [
+          { key: "overhunting", text: "overhunting", reason: "ถูกต้อง เพราะ Overhunting หมายถึงการล่าสัตว์มากเกินไป (kill too many animals)" },
+          { key: "poaching", text: "poaching", reason: "Poaching เน้นการลักลอบล่าอย่างผิดกฎหมาย แต่โจทย์ข้อนี้เน้นคำว่า kill too many (มากเกินไป)" },
+          { key: "habitat", text: "habitat", reason: "Habitat แปลว่าถิ่นที่อยู่อาศัย ไม่เกี่ยวกับการล่าสัตว์" },
+          { key: "species", text: "species", reason: "Species แปลว่าสายพันธุ์ ไม่ใช่การล่าสัตว์" }
+        ],
+        memoryTip: "Over (มากเกินไป) + Hunting (การล่า) = เจอคำว่า too many ตอบ Overhunting"
+      },
+      {
+        id: "av3",
+        category: "animals-vocab",
+        stem: "The Sumatran tiger is losing its natural home because forests are being destroyed. This is an example of _______.",
+        stemThai: "เสือโคร่งสุมาตรากำลังสูญเสียบ้านตามธรรมชาติเพราะป่าไม้ถูกทำลาย นี่คือตัวอย่างของ _______",
+        correctKey: "habitat loss",
+        options: [
+          { key: "habitat loss", text: "habitat loss", reason: "ถูกต้อง เพราะ losing its natural home ตรงกับความหมายของ Habitat loss (การสูญเสียถิ่นที่อยู่อาศัย)" },
+          { key: "illegal hunting", text: "illegal hunting", reason: "Illegal hunting คือการล่าสัตว์ผิดกฎหมาย แต่โจทย์พูดถึงการสูญเสียบ้าน (natural home)" },
+          { key: "climate change", text: "climate change", reason: "Climate change คือภาวะโลกร้อน/สภาพอากาศเปลี่ยนแปลง ไม่ตรงกับคำว่า losing its natural home" },
+          { key: "natural home", text: "natural home", reason: "Natural home แปลว่าบ้านตามธรรมชาติ (Habitat) แต่โจทย์เน้นคำว่า 'การสูญเสีย' บ้าน" }
+        ],
+        memoryTip: "จำคู่: losing (สูญเสีย) + natural home (บ้านธรรมชาติ) = Habitat loss"
+      },
+      {
+        id: "av4",
+        category: "animals-vocab",
+        stem: "Large areas of rainforest are being cut down to make space for farms and buildings. This process is called _______.",
+        stemThai: "พื้นที่ป่าดิบชื้นขนาดใหญ่กำลังถูกตัดโค่นเพื่อทำพื้นที่เกษตรและอาคาร กระบวนการนี้เรียกว่า _______",
+        correctKey: "deforestation",
+        options: [
+          { key: "deforestation", text: "deforestation", reason: "ถูกต้อง เพราะ Deforestation คือกระบวนการตัดไม้ทำลายป่า (rainforest are being cut down)" },
+          { key: "conservation", text: "conservation", reason: "Conservation แปลว่าการอนุรักษ์ ซึ่งความหมายตรงข้ามกับการตัดป่า" },
+          { key: "overhunting", text: "overhunting", reason: "Overhunting คือการล่าสัตว์มากเกินไป ไม่เกี่ยวกับการตัดต้นไม้" },
+          { key: "extinction", text: "extinction", reason: "Extinction คือการสูญพันธุ์ ไม่ใช่กระบวนการตัดต้นไม้" }
+        ],
+        memoryTip: "De (เอาออก) + Forest (ป่า) = Deforestation (ตัดป่าทิ้ง)"
+      },
+      {
+        id: "av5",
+        category: "animals-vocab",
+        stem: "The Javan rhino is very difficult to find because very few individuals remain in the wild. It is considered _______.",
+        stemThai: "แรดชวาหายากมากเพราะเหลือจำนวนเพียงไม่กี่ตัวในธรรมชาติ มันจึงถูกถือว่าเป็นสัตว์ที่ _______",
+        correctKey: "rare",
+        options: [
+          { key: "rare", text: "rare", reason: "ถูกต้อง เพราะ Rare แปลว่าหายาก (difficult to find, very few remain) แต่ยังมีชีวิตหลงเหลืออยู่" },
+          { key: "extinct", text: "extinct", reason: "Extinct แปลว่าสูญพันธุ์หมดโลกแล้ว (ไม่เหลือเลย) แต่โจทย์บอกว่ายังเหลืออยู่เล็กน้อย (very few remain)" },
+          { key: "common", text: "common", reason: "Common แปลว่าพบได้ทั่วไป ซึ่งตรงข้ามกับคำว่าหายาก" },
+          { key: "toxic", text: "toxic", reason: "Toxic แปลว่ามีพิษ ไม่เกี่ยวข้องกับจำนวนที่เหลือน้อย" }
+        ],
+        memoryTip: "Rare = แรร์ไอเทม เหลือน้อยหายาก (very few remain) แต่ยังไม่สูญพันธุ์ (Extinct)"
+      },
+      {
+        id: "av6",
+        category: "animals-vocab",
+        stem: "If an animal completely disappears and no individuals remain anywhere in the world, it is considered _______.",
+        stemThai: "หากสัตว์ชนิดหนึ่งหายไปอย่างสมบูรณ์และไม่เหลืออยู่เลยที่ใดในโลก มันจะถูกถือว่า _______",
+        correctKey: "extinct",
+        options: [
+          { key: "extinct", text: "extinct", reason: "ถูกต้อง เพราะ Extinct แปลว่าสูญพันธุ์ คือหายไปหมดโลกไม่เหลือแม้แต่ตัวเดียว (completely disappears)" },
+          { key: "endangered", text: "endangered", reason: "Endangered แปลว่าใกล้สูญพันธุ์ (ยังมีชีวิตอยู่) ยังไม่หายไปหมดโลก" },
+          { key: "protected", text: "protected", reason: "Protected แปลว่าได้รับการคุ้มครอง ไม่ใช่การหายไปหมดโลก" },
+          { key: "threatened", text: "threatened", reason: "Threatened แปลว่ากำลังถูกคุกคาม ยังมีตัวตนหลงเหลืออยู่" }
+        ],
+        memoryTip: "ข้อนี้คนผิดบ่อย! จำว่า completely disappears / no remain = Extinct (สูญพันธุ์แล้ว)"
+      },
+      {
+        id: "av7",
+        category: "animals-vocab",
+        stem: "Scientists are studying different groups of animals. Each group of animals of the same kind is called a _______.",
+        stemThai: "นักวิทยาศาสตร์กำลังศึกษาสัตว์กลุ่มต่างๆ สัตว์แต่ละกลุ่มที่เป็นชนิดเดียวกันเรียกว่า _______",
+        correctKey: "species",
+        options: [
+          { key: "species", text: "species", reason: "ถูกต้อง เพราะ Species หมายถึงสายพันธุ์ หรือกลุ่มสิ่งมีชีวิตชนิดเดียวกัน (same kind)" },
+          { key: "habitat", text: "habitat", reason: "Habitat หมายถึงถิ่นที่อยู่อาศัย ไม่ใช่กลุ่มชนิดของสัตว์" },
+          { key: "forest", text: "forest", reason: "Forest แปลว่าป่าไม้ ไม่ใช่ชื่อเรียกกลุ่มสัตว์ชนิดเดียวกัน" },
+          { key: "system", text: "system", reason: "System แปลว่าระบบ ไม่ได้หมายถึงสายพันธุ์สัตว์" }
+        ],
+        memoryTip: "เจอคำว่า same kind (ชนิดเดียวกัน) = ตอบ Species เสมอ"
+      },
+
+      // ---------------- CATEGORY 2: ENDANGERED ANIMALS LIST (7) ----------------
+      {
+        id: "al1",
+        category: "animals-list",
+        stem: "Which endangered animal is a spotted big cat that lives in the cold forests of Russia and is hunted for its fur?",
+        stemThai: "สัตว์ใกล้สูญพันธุ์ชนิดใดที่เป็นแมวใหญ่ลายจุด อาศัยอยู่ในป่าหนาวของรัสเซียและถูกล่าเพื่อเอาขน?",
+        correctKey: "amur leopard",
+        options: [
+          { key: "amur leopard", text: "Amur leopard", reason: "ถูกต้อง เพราะ Amur leopard (เสือดาวอามูร์) เป็นเสือลายจุดที่อาศัยในเขตหนาวรัสเซียและถูกล่าเอาขน" },
+          { key: "sumatran tiger", text: "Sumatran tiger", reason: "Sumatran tiger เป็นเสือลายพาดกลอน (ไม่ใช่ลายจุด) และอาศัยในป่าฝนเขตร้อนเกาะสุมาตรา" },
+          { key: "mountain gorilla", text: "Mountain gorilla", reason: "Mountain gorilla เป็นลิงใหญ่ในแอฟริกา ไม่ใช่สัตว์ตระกูลเสือลายจุด" },
+          { key: "javan rhino", text: "Javan rhino", reason: "Javan rhino เป็นแรดในอินโดนีเซีย ไม่ใช่สัตว์ตระกูลเสือ" }
+        ],
+        memoryTip: "Amur leopard = เสือดาวลายจุดเมืองหนาว (รัสเซีย) ขนสวยจนโดนล่า"
+      },
+      {
+        id: "al2",
+        category: "animals-list",
+        stem: "Which rare animal has a single horn and lives in the rainforests of Java, Indonesia?",
+        stemThai: "สัตว์หายากชนิดใดที่มีนอเดียวและอาศัยอยู่ในป่าดิบชื้นของเกาะชวา ประเทศอินโดนีเซีย?",
+        correctKey: "javan rhino",
+        options: [
+          { key: "javan rhino", text: "Javan rhino", reason: "ถูกต้อง เพราะ Javan rhino (แรดชวา) มีนอเดียว (single horn) และอาศัยบนเกาะชวา อินโดนีเซีย" },
+          { key: "sumatran tiger", text: "Sumatran tiger", reason: "Sumatran tiger เป็นเสือโคร่ง ไม่มีนอ และอยู่เกาะสุมาตรา" },
+          { key: "amur leopard", text: "Amur leopard", reason: "Amur leopard เป็นเสือดาว ไม่มีนอ และอยู่ในรัสเซีย" },
+          { key: "hawksbill turtle", text: "Hawksbill turtle", reason: "Hawksbill turtle เป็นเต่าทะเล ไม่มีนอ" }
+        ],
+        memoryTip: "Java (ชวา) + single horn (นอเดียว) = Javan Rhino"
+      },
+      {
+        id: "al3",
+        category: "animals-list",
+        stem: "Which endangered sea reptile has a sharp beak like a bird and lives around coral reefs?",
+        stemThai: "สัตว์เลื้อยคลานทางทะเลใกล้สูญพันธุ์ชนิดใดที่มีจะงอยปากแหลมเหมือนนกและอาศัยอยู่ตามแนวปะการัง?",
+        correctKey: "hawksbill turtle",
+        options: [
+          { key: "hawksbill turtle", text: "Hawksbill turtle", reason: "ถูกต้อง เพราะ Hawksbill turtle (เต่ากระ) เป็นเต่าทะเลปากงุ้มเหมือนเหยี่ยว (Hawk) อาศัยตามแนวปะการัง" },
+          { key: "california condor", text: "California condor", reason: "California condor เป็นนกแร้งบนบก ไม่ใช่สัตว์เลื้อยคลานทางทะเล (sea reptile)" },
+          { key: "golden poison frog", text: "Golden poison frog", reason: "Golden poison frog เป็นกบครึ่งบกครึ่งน้ำในป่าฝน ไม่ใช่เต่าทะเล" },
+          { key: "sumatran orangutan", text: "Sumatran orangutan", reason: "Sumatran orangutan เป็นลิงใหญ่บนต้นไม้ ไม่ใช่สัตว์ทะเล" }
+        ],
+        memoryTip: "Hawk (เหยี่ยว) + Bill (จะงอยปาก) + Turtle (เต่า) = เต่ากระปากเหยี่ยวแห่งแนวปะการัง"
+      },
+      {
+        id: "al4",
+        category: "animals-list",
+        stem: "Which tiny, bright yellow amphibian from Colombia has one of the most toxic skins on Earth?",
+        stemThai: "สัตว์ครึ่งบกครึ่งน้ำตัวจิ๋วสีเหลืองสดจากโคลอมเบียชนิดใดที่มีผิวหนังเป็นพิษร้ายแรงที่สุดชนิดหนึ่งบนโลก?",
+        correctKey: "golden poison frog",
+        options: [
+          { key: "golden poison frog", text: "Golden poison frog", reason: "ถูกต้อง เพราะ Golden poison frog (กบลูกศรพิษสีทอง) ตัวเล็กสีเหลืองทองและมีพิษร้ายแรงมาก" },
+          { key: "hawksbill turtle", text: "Hawksbill turtle", reason: "Hawksbill turtle เป็นเต่าทะเล ไม่ใช่สัตว์ครึ่งบกครึ่งน้ำสีเหลืองที่มีพิษ" },
+          { key: "california condor", text: "California condor", reason: "California condor เป็นนกขนาดใหญ่ ไม่ใช่กบตัวจิ๋ว" },
+          { key: "mountain gorilla", text: "Mountain gorilla", reason: "Mountain gorilla เป็นสัตว์เลี้ยงลูกด้วยนมขนาดใหญ่ ไม่มีพิษ" }
+        ],
+        memoryTip: "Golden (สีทอง/เหลือง) + Poison (พิษ) + Frog (กบ/amphibian) = ตรงตัวเป๊ะ!"
+      },
+      {
+        id: "al5",
+        category: "animals-list",
+        stem: "Which endangered animal is the largest flying bird in North America with very wide wings?",
+        stemThai: "สัตว์ใกล้สูญพันธุ์ชนิดใดที่เป็นนกบินได้ขนาดใหญ่ที่สุดในทวีปอเมริกาเหนือและมีปีกกว้างมาก?",
+        correctKey: "california condor",
+        options: [
+          { key: "california condor", text: "California condor", reason: "ถูกต้อง เพราะ California condor (นกแร้งแคลิฟอร์เนีย) เป็นนกบินได้ขนาดใหญ่ที่สุดในอเมริกาเหนือ" },
+          { key: "hawksbill turtle", text: "Hawksbill turtle", reason: "Hawksbill turtle เป็นเต่าทะเล บินไม่ได้" },
+          { key: "amur leopard", text: "Amur leopard", reason: "Amur leopard เป็นเสือดาว ไม่ใช่นก" },
+          { key: "sumatran orangutan", text: "Sumatran orangutan", reason: "Sumatran orangutan เป็นลิงใหญ่ในอินโดนีเซีย ไม่ใช่นกในอเมริกาเหนือ" }
+        ],
+        memoryTip: "California อยู่ในอเมริกาเหนือ + Condor (นกแร้งปีกกว้าง)"
+      },
+      {
+        id: "al6",
+        category: "animals-list",
+        stem: "Which orange-furred great ape spends most of its life in trees on the island of Sumatra?",
+        stemThai: "ลิงใหญ่ขนสีส้มชนิดใดที่ใช้ชีวิตส่วนใหญ่อยู่บนต้นไม้บนเกาะสุมาตรา?",
+        correctKey: "sumatran orangutan",
+        options: [
+          { key: "sumatran orangutan", text: "Sumatran orangutan", reason: "ถูกต้อง เพราะ Sumatran orangutan (อุรังอุตังสุมาตรา) เป็นลิงใหญ่ขนสีส้มที่อาศัยบนต้นไม้เกาะสุมาตรา" },
+          { key: "mountain gorilla", text: "Mountain gorilla", reason: "Mountain gorilla ขนสีดำและอาศัยในภูเขาแอฟริกา ไม่ใช่เกาะสุมาตรา" },
+          { key: "sumatran tiger", text: "Sumatran tiger", reason: "Sumatran tiger อยู่เกาะสุมาตราจริง แต่เป็นเสือ ไม่ใช่ลิงใหญ่ (great ape)" },
+          { key: "javan rhino", text: "Javan rhino", reason: "Javan rhino เป็นแรดบนเกาะชวา ไม่ใช่ลิงใหญ่บนต้นไม้" }
+        ],
+        memoryTip: "Orange-furred ape (ลิงใหญ่ขนสีส้ม) + Sumatra = Sumatran Orangutan"
+      },
+      {
+        id: "al7",
+        category: "animals-list",
+        stem: "Which endangered ape needs the high mountain forests of Africa for food, water, and its natural habitat?",
+        stemThai: "ลิงใหญ่ใกล้สูญพันธุ์ชนิดใดที่ต้องการป่าภูเขาสูงในแอฟริกาเพื่ออาหาร น้ำ และถิ่นที่อยู่อาศัย?",
+        co
