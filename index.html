@@ -1,65 +1,77 @@
-```html
 <!DOCTYPE html>
 <html lang="th">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Midterm English Exam Studio — แบบทดสอบเสมือนจริง อังกฤษสื่อสาร</title>
-  <!-- Google Fonts: IBM Plex Sans Thai & Newsreader -->
+  <title>Royal Midterm Examination — English Studio</title>
+  <!-- Google Fonts: Cinzel, Playfair Display & IBM Plex Sans Thai -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
 
   <style>
     /* =========================================================
-       DESIGN TOKENS — Editorial Paper & Ink Theme
+       DESIGN TOKENS — British Royal Heritage (Buckingham & Windsor)
        ========================================================= */
     :root {
-      --bg-paper: #F5F2EB;
-      --bg-surface: #FFFDF9;
-      --bg-subtle: #EDE8DC;
-      --border-warm: #D8D1C5;
-      --border-strong: #BEB5A4;
-      --grid-line: #E2DDD2;
+      --bg-paper: #F6F1E7;
+      --bg-surface: #FFFEFA;
+      --bg-subtle: #EFE7D8;
+      --border-warm: #D8CCB8;
+      --border-strong: #C2B298;
 
-      --ink-primary: #1E201E;
-      --ink-secondary: #5F5B52;
-      --ink-muted: #7C776C;
+      --royal-navy: #14213D;
+      --royal-navy-deep: #0D162B;
+      --royal-crimson: #6B1222;
+      --royal-crimson-hover: #4D0B17;
+      --royal-crimson-soft: #F8EBEE;
+      --royal-crimson-border: #D9A7B0;
 
-      --accent-green: #1E4D3B;
-      --accent-green-hover: #15392B;
-      --accent-green-soft: #E8F3EC;
-      --accent-green-border: #B3D1C0;
-      --accent-correct: #1E5E42;
+      --royal-gold: #B8924A;
+      --royal-gold-bright: #C5A25D;
+      --royal-gold-soft: #F5ECD7;
+      --royal-gold-pale: #FBF5E6;
+      --royal-gold-border: #DFC690;
 
-      --accent-red: #B54231;
-      --accent-red-soft: #FBECE9;
-      --accent-red-border: #E3B5AE;
+      --ink-primary: #14213D;
+      --ink-secondary: #4A4F5C;
+      --ink-muted: #726E65;
 
-      --accent-ochre: #C2881E;
+      /* Refined Classic Feedback Colors */
+      --accent-green: #1B4D3E;
+      --accent-green-hover: #13382D;
+      --accent-green-soft: #EDF5F1;
+      --accent-green-border: #9EC4B5;
+      --accent-correct: #1B4D3E;
+
+      --accent-red: #9B1C2E;
+      --accent-red-soft: #FBECEF;
+      --accent-red-border: #DFA2AC;
+
+      --accent-ochre: #7D5A18;
       --accent-ochre-soft: #FBF5E6;
-      --accent-ochre-border: #E5CE9A;
+      --accent-ochre-border: #DFC690;
 
-      --accent-navy: #2D4756;
-      --accent-navy-soft: #EAF0F2;
-      --accent-navy-border: #BCCDD6;
+      --accent-navy: #14213D;
+      --accent-navy-soft: #EAEFF6;
+      --accent-navy-border: #B3C2D6;
 
-      --accent-umber: #6E4F3A;
-      --accent-umber-soft: #F4EDE7;
-      --accent-umber-border: #D9C5B4;
+      --accent-umber: #5E3A28;
+      --accent-umber-soft: #F5ECE6;
+      --accent-umber-border: #D4B8A8;
 
       --radius-sm: 4px;
       --radius-md: 6px;
       --radius-lg: 8px;
-      --radius-xl: 10px;
 
-      /* Crisp minimal editorial print shadows (no soft blur/glow) */
-      --shadow-sm: 0 2px 0 rgba(30, 32, 30, 0.06);
-      --shadow-md: 0 3px 0 rgba(30, 32, 30, 0.08);
-      --shadow-lg: 0 6px 0 rgba(30, 32, 30, 0.12);
+      /* Crisp Royal Print Shadows (no neon, no soft glow) */
+      --shadow-sm: 0 2px 0 rgba(20, 33, 61, 0.08);
+      --shadow-md: 0 3px 0 rgba(20, 33, 61, 0.12);
+      --shadow-lg: 0 6px 18px rgba(20, 33, 61, 0.16);
 
       --font-thai: 'IBM Plex Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-display: 'Newsreader', Georgia, serif;
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-royal: 'Cinzel', 'Playfair Display', Georgia, serif;
     }
 
     * {
@@ -82,72 +94,29 @@
       overflow-x: hidden;
     }
 
-    /* Subtle archival notebook grid lines */
+    /* Subtle palace damask-inspired woven parchment background */
     body::before {
       content: "";
       position: fixed;
       inset: 0;
       pointer-events: none;
       background-image:
-        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-      background-size: 32px 32px;
-      opacity: 0.45;
+        radial-gradient(circle at 25% 25%, rgba(184, 146, 74, 0.07) 1.2px, transparent 1.2px),
+        radial-gradient(circle at 75% 75%, rgba(20, 33, 61, 0.045) 1.2px, transparent 1.2px);
+      background-size: 36px 36px;
       z-index: -1;
     }
 
     /* =========================================================
-       LAYOUT & NAVIGATION HEADER
+       LAYOUT & ROYAL NAVIGATION HEADER
        ========================================================= */
     .app-header {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: var(--bg-surface);
-      border-bottom: 1.5px solid var(--border-warm);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: var(--font-thai);
-      background-color: var(--bg-paper);
-      color: var(--ink-primary);
-      line-height: 1.65;
-      min-height: 100vh;
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
-    }
-
-    /* Subtle paper grain background accent */
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      background-image: radial-gradient(rgba(29, 39, 34, 0.03) 1px, transparent 0);
-      background-size: 24px 24px;
-      z-index: -1;
-    }
-
-    /* =========================================================
-       LAYOUT & NAVIGATION HEADER
-       ========================================================= */
-    .app-header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(250, 248, 245, 0.92);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border-warm);
+      background: var(--royal-navy);
+      border-bottom: 3px solid var(--royal-gold);
+      box-shadow: 0 3px 10px rgba(13, 22, 43, 0.22);
     }
 
     .header-inner {
@@ -170,57 +139,56 @@
     }
 
     .brand-mark {
-      width: 38px;
-      height: 38px;
+      width: 42px;
+      height: 42px;
       border-radius: var(--radius-md);
-      background: var(--accent-green);
-      color: #FFFDF9;
+      background: var(--royal-crimson);
+      color: var(--royal-gold-soft);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 1.25rem;
-      border: 1px solid #143629;
+      border: 1.5px solid var(--royal-gold);
+      box-shadow: inset 0 0 0 2px rgba(184, 146, 74, 0.25);
       flex-shrink: 0;
     }
 
     .brand-text h1 {
-      font-family: var(--font-display);
-      font-size: 1.12rem;
+      font-family: var(--font-royal);
+      font-size: 1.02rem;
       font-weight: 700;
-      color: var(--ink-primary);
-      line-height: 1.2;
-      letter-spacing: -0.01em;
+      color: #FFFEFA;
+      line-height: 1.25;
+      letter-spacing: 0.06em;
     }
 
     .brand-text span {
       display: block;
-      font-size: 0.78rem;
-      color: var(--ink-secondary);
+      font-size: 0.76rem;
+      color: var(--royal-gold-soft);
       font-weight: 500;
+      letter-spacing: 0.02em;
     }
 
     .nav-tabs {
       display: flex;
       gap: 4px;
-      background: var(--bg-paper);
+      background: var(--royal-navy-deep);
       padding: 4px;
       border-radius: var(--radius-md);
-      border: 1px solid var(--border-warm);
+      border: 1px solid rgba(184, 146, 74, 0.45);
     }
 
     .nav-tab {
       border: 1px solid transparent;
       background: transparent;
-      color: var(--ink-secondary);
+      color: #D8D4C8;
       font-family: var(--font-thai);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
       padding: 7px 14px;
       border-radius: var(--radius-sm);
       cursor: pointer;
-      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
       display: flex;
       align-items: center;
       gap: 6px;
@@ -228,14 +196,14 @@
     }
 
     .nav-tab:hover {
-      color: var(--ink-primary);
+      color: #FFFEFA;
+      background: rgba(184, 146, 74, 0.15);
     }
 
     .nav-tab.active {
-      background: var(--bg-surface);
-      color: var(--accent-green);
-      border-color: var(--border-warm);
-      box-shadow: var(--shadow-sm);
+      background: var(--royal-crimson);
+      color: #FFFEFA;
+      border-color: var(--royal-gold);
     }
 
     /* Live Timer Pill in Header */
@@ -244,72 +212,14 @@
       align-items: center;
       gap: 8px;
       padding: 6px 14px;
-      border-radius: var(--radius-md);
-      background: var(--bg-paper);
-      border: 1.5px solid var(--border-strong);
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 1.05rem;
-      color: var(--ink-primary);
-    }
-
-    .header-timer.visible {
-      display: flex;
-    }
-
-    .header-timer.warn {
-      background: var(--accent-ochre-soft);
-      border-color: var(--accent-ochre);
-      color: #7A520D;
-    }
-
-    .header-timer.danger {
-      background: var(--accent-red-soft);
-      border-color: var(--accent-red);
-      color: var(--accent-red);
-    }
-
-    .nav-tab {
-      border: none;
-      background: transparent;
-      color: var(--ink-secondary);
-      font-family: var(--font-thai);
-      font-size: 0.88rem;
-      font-weight: 600;
-      padding: 8px 14px;
-      border-radius: 9px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      white-space: nowrap;
-    }
-
-    .nav-tab:hover {
-      color: var(--ink-primary);
-    }
-
-    .nav-tab.active {
-      background: var(--bg-surface);
-      color: var(--accent-green);
-      box-shadow: var(--shadow-sm);
-    }
-
-    /* Live Timer Pill in Header */
-    .header-timer {
-      display: none;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 14px;
-      border-radius: 999px;
-      background: var(--bg-surface);
-      border: 1.5px solid var(--border-warm);
-      font-family: var(--font-display);
+      border-radius: var(--radius-sm);
+      background: var(--royal-navy-deep);
+      border: 1.5px solid var(--royal-gold);
+      font-family: var(--font-royal);
       font-weight: 700;
       font-size: 1rem;
-      color: var(--ink-primary);
-      box-shadow: var(--shadow-sm);
+      color: var(--royal-gold-soft);
+      letter-spacing: 0.05em;
     }
 
     .header-timer.visible {
@@ -317,21 +227,15 @@
     }
 
     .header-timer.warn {
-      background: var(--accent-ochre-soft);
-      border-color: var(--accent-ochre);
-      color: #8E5E16;
+      background: #4A3510;
+      border-color: var(--royal-gold-bright);
+      color: #FBF5E6;
     }
 
     .header-timer.danger {
-      background: var(--accent-red-soft);
-      border-color: var(--accent-red);
-      color: var(--accent-red);
-      animation: pulseBorder 1.2s infinite;
-    }
-
-    @keyframes pulseBorder {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(194, 73, 52, 0.25); }
-      50% { box-shadow: 0 0 0 6px rgba(194, 73, 52, 0); }
+      background: var(--royal-crimson);
+      border-color: #F5ECD7;
+      color: #FFFEFA;
     }
 
     /* Main Container */
@@ -356,7 +260,7 @@
     }
 
     /* =========================================================
-       CARDS & TYPOGRAPHY
+       CARDS, ORNAMENTAL DOUBLE-BORDERS & TYPOGRAPHY
        ========================================================= */
     .card {
       background: var(--bg-surface);
@@ -366,32 +270,42 @@
       box-shadow: var(--shadow-sm);
     }
 
+    .royal-frame {
+      border: 1.5px solid var(--royal-gold);
+      outline: 1px solid var(--royal-gold-border);
+      outline-offset: -7px;
+      padding: 32px;
+      position: relative;
+    }
+
     .section-eyebrow {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 0.78rem;
+      font-family: var(--font-royal);
+      font-size: 0.75rem;
       font-weight: 700;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--accent-green);
-      background: var(--accent-green-soft);
-      padding: 4px 10px;
-      border-radius: 6px;
+      color: var(--royal-crimson);
+      background: var(--royal-gold-soft);
+      border: 1px solid var(--royal-gold-border);
+      padding: 4px 12px;
+      border-radius: var(--radius-sm);
       margin-bottom: 12px;
     }
 
     .page-title {
       font-family: var(--font-thai);
-      font-size: clamp(1.55rem, 3vw, 2.05rem);
+      font-size: clamp(1.5rem, 3vw, 2rem);
       font-weight: 700;
-      color: var(--ink-primary);
+      color: var(--royal-navy);
       line-height: 1.3;
       margin-bottom: 10px;
     }
 
     .page-subtitle {
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       color: var(--ink-secondary);
       max-width: 680px;
     }
@@ -406,23 +320,23 @@
       font-size: 0.95rem;
       font-weight: 600;
       padding: 12px 22px;
-      border-radius: var(--radius-md);
+      border-radius: var(--radius-sm);
       border: 1.5px solid transparent;
       cursor: pointer;
-      transition: all 0.18s ease;
+      transition: all 0.16s ease;
       text-decoration: none;
       user-select: none;
     }
 
     .btn-primary {
-      background: var(--accent-green);
-      color: #FFFDF9;
-      border-color: #143629;
+      background: var(--royal-crimson);
+      color: #FFFEFA;
+      border-color: var(--royal-gold);
       box-shadow: var(--shadow-sm);
     }
 
     .btn-primary:hover {
-      background: var(--accent-green-hover);
+      background: var(--royal-crimson-hover);
       transform: translateY(-1px);
     }
 
@@ -430,19 +344,15 @@
       transform: translateY(0);
     }
 
-    .btn-primary:hover {
-      background: var(--accent-green-hover);
-      transform: translateY(-1px);
-    }
-
     .btn-secondary {
       background: var(--bg-surface);
-      color: var(--ink-primary);
+      color: var(--royal-navy);
       border-color: var(--border-strong);
     }
 
     .btn-secondary:hover {
       background: var(--bg-subtle);
+      border-color: var(--royal-gold);
     }
 
     .btn-danger-outline {
@@ -466,8 +376,6 @@
        ========================================================= */
     .hero-card {
       margin-bottom: 24px;
-      position: relative;
-      overflow: hidden;
     }
 
     .hero-grid {
@@ -490,16 +398,16 @@
       gap: 6px;
       font-size: 0.82rem;
       font-weight: 500;
-      color: var(--ink-secondary);
+      color: var(--royal-navy);
       background: var(--bg-subtle);
       border: 1px solid var(--border-warm);
-      padding: 6px 11px;
-      border-radius: 999px;
+      padding: 5px 11px;
+      border-radius: var(--radius-sm);
     }
 
     .hero-stats-box {
       background: var(--bg-paper);
-      border: 1px solid var(--border-warm);
+      border: 1px solid var(--royal-gold-border);
       border-radius: var(--radius-md);
       padding: 18px;
     }
@@ -520,8 +428,8 @@
     .hero-stat-val {
       font-family: var(--font-display);
       font-weight: 700;
-      color: var(--accent-green);
-      font-size: 1rem;
+      color: var(--royal-crimson);
+      font-size: 1.02rem;
     }
 
     .setup-grid {
@@ -532,9 +440,9 @@
     }
 
     .setup-label {
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       font-weight: 700;
-      color: var(--ink-primary);
+      color: var(--royal-navy);
       margin-bottom: 12px;
       display: flex;
       align-items: center;
@@ -563,13 +471,13 @@
     }
 
     .select-tile:hover {
-      border-color: var(--border-strong);
+      border-color: var(--royal-gold);
       background: var(--bg-paper);
     }
 
     .select-tile.selected {
-      border-color: var(--accent-green);
-      background: var(--accent-green-soft);
+      border-color: var(--royal-crimson);
+      background: var(--royal-crimson-soft);
     }
 
     .tile-radio {
@@ -585,8 +493,8 @@
     }
 
     .select-tile.selected .tile-radio {
-      border-color: var(--accent-green);
-      background: var(--accent-green);
+      border-color: var(--royal-crimson);
+      background: var(--royal-crimson);
     }
 
     .select-tile.selected .tile-radio::after {
@@ -594,13 +502,13 @@
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background: #FFFFFF;
+      background: var(--royal-gold-soft);
     }
 
     .tile-title {
       font-weight: 600;
       font-size: 0.95rem;
-      color: var(--ink-primary);
+      color: var(--royal-navy);
       display: block;
     }
 
@@ -619,8 +527,8 @@
     }
 
     .timer-pill {
-      padding: 6px 12px;
-      border-radius: 8px;
+      padding: 6px 14px;
+      border-radius: var(--radius-sm);
       border: 1.5px solid var(--border-warm);
       background: var(--bg-surface);
       font-family: var(--font-thai);
@@ -632,9 +540,9 @@
     }
 
     .timer-pill.selected {
-      background: var(--accent-green);
-      border-color: var(--accent-green);
-      color: #FFFFFF;
+      background: var(--royal-navy);
+      border-color: var(--royal-gold);
+      color: #FFFEFA;
     }
 
     .start-footer {
@@ -683,13 +591,14 @@
 
     .progress-fill {
       height: 100%;
-      background: var(--accent-green);
+      background: var(--royal-crimson);
       border-radius: 999px;
       transition: width 0.3s ease;
     }
 
     .question-card {
       margin-bottom: 20px;
+      border-top: 3px solid var(--royal-navy);
     }
 
     .q-header {
@@ -702,17 +611,18 @@
     }
 
     .q-number {
-      font-family: var(--font-display);
+      font-family: var(--font-royal);
       font-size: 0.95rem;
       font-weight: 700;
-      color: var(--ink-secondary);
+      color: var(--royal-navy);
+      letter-spacing: 0.04em;
     }
 
     .cat-tag {
       font-size: 0.78rem;
       font-weight: 600;
       padding: 4px 11px;
-      border-radius: 999px;
+      border-radius: var(--radius-sm);
       border: 1px solid transparent;
     }
 
@@ -723,9 +633,9 @@
     }
 
     .cat-tag.animals-list {
-      background: var(--accent-ochre-soft);
-      color: #8E5E16;
-      border-color: var(--accent-ochre-border);
+      background: var(--royal-gold-pale);
+      color: var(--accent-ochre);
+      border-color: var(--royal-gold-border);
     }
 
     .cat-tag.ai-vocab {
@@ -752,7 +662,7 @@
     .q-stem {
       font-size: clamp(1.08rem, 2.2vw, 1.24rem);
       font-weight: 600;
-      color: var(--ink-primary);
+      color: var(--royal-navy);
       line-height: 1.75;
       margin-bottom: 14px;
     }
@@ -760,21 +670,21 @@
     /* Clickable English Word Tokens */
     .word-token {
       cursor: pointer;
-      border-bottom: 1.5px dotted rgba(31, 92, 74, 0.42);
+      border-bottom: 1.5px dotted rgba(184, 146, 74, 0.75);
       border-radius: 3px;
       padding: 0 1px;
       transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
     }
 
     .word-token:hover {
-      background-color: var(--accent-green-soft);
-      color: var(--accent-green);
-      border-bottom-color: var(--accent-green);
+      background-color: var(--royal-gold-soft);
+      color: var(--royal-crimson);
+      border-bottom-color: var(--royal-crimson);
     }
 
     .word-token.active-word {
-      background-color: var(--accent-green);
-      color: #FFFFFF;
+      background-color: var(--royal-navy);
+      color: var(--royal-gold-soft);
       border-bottom-color: transparent;
     }
 
@@ -789,12 +699,12 @@
     .btn-translate {
       background: var(--bg-subtle);
       border: 1px solid var(--border-warm);
-      color: var(--ink-secondary);
+      color: var(--royal-navy);
       font-family: var(--font-thai);
       font-size: 0.82rem;
       font-weight: 600;
       padding: 6px 12px;
-      border-radius: 8px;
+      border-radius: var(--radius-sm);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -803,16 +713,16 @@
     }
 
     .btn-translate:hover {
-      background: var(--border-warm);
-      color: var(--ink-primary);
+      background: var(--royal-gold-soft);
+      border-color: var(--royal-gold);
     }
 
     .stem-thai-box {
       display: none;
       background: var(--bg-paper);
-      border-left: 3px solid var(--accent-green);
+      border-left: 3px solid var(--royal-gold);
       padding: 10px 14px;
-      border-radius: 0 8px 8px 0;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
       font-size: 0.92rem;
       color: var(--ink-secondary);
       margin-bottom: 20px;
@@ -850,7 +760,7 @@
     }
 
     .choice-btn:hover:not(.locked) {
-      border-color: var(--accent-green);
+      border-color: var(--royal-gold);
       background: var(--bg-paper);
       transform: translateX(2px);
     }
@@ -862,13 +772,13 @@
     .choice-letter {
       width: 30px;
       height: 30px;
-      border-radius: 8px;
+      border-radius: var(--radius-sm);
       background: var(--bg-subtle);
       border: 1px solid var(--border-warm);
-      color: var(--ink-secondary);
-      font-family: var(--font-display);
+      color: var(--royal-navy);
+      font-family: var(--font-royal);
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -885,7 +795,7 @@
       font-size: 0.78rem;
       font-weight: 700;
       padding: 3px 9px;
-      border-radius: 6px;
+      border-radius: var(--radius-sm);
       flex-shrink: 0;
       display: none;
     }
@@ -899,25 +809,13 @@
     .choice-btn.is-correct .choice-letter {
       background: var(--accent-correct);
       border-color: var(--accent-correct);
-      color: #FFFDF9;
+      color: #FFFEFA;
     }
 
     .choice-btn.is-correct .choice-status-badge {
       display: inline-block;
       background: var(--accent-correct);
-      color: #FFFDF9;
-    }
-
-    .choice-btn.is-correct .choice-letter {
-      background: var(--accent-green);
-      border-color: var(--accent-green);
-      color: #FFFFFF;
-    }
-
-    .choice-btn.is-correct .choice-status-badge {
-      display: inline-block;
-      background: var(--accent-green);
-      color: #FFFFFF;
+      color: #FFFEFA;
     }
 
     .choice-btn.is-wrong {
@@ -928,13 +826,13 @@
     .choice-btn.is-wrong .choice-letter {
       background: var(--accent-red);
       border-color: var(--accent-red);
-      color: #FFFFFF;
+      color: #FFFEFA;
     }
 
     .choice-btn.is-wrong .choice-status-badge {
       display: inline-block;
       background: var(--accent-red);
-      color: #FFFFFF;
+      color: #FFFEFA;
     }
 
     .choice-btn.dimmed {
@@ -999,7 +897,7 @@
 
     .fb-wrong-title { color: var(--accent-red); }
     .fb-right-title { color: var(--accent-green); }
-    .fb-others-title { color: var(--ink-primary); }
+    .fb-others-title { color: var(--royal-navy); }
 
     .fb-others-list {
       list-style: none;
@@ -1017,16 +915,17 @@
     }
 
     .memory-tip-box {
-      background: var(--accent-ochre-soft);
-      border: 1px solid var(--accent-ochre-border);
+      background: var(--royal-gold-pale);
+      border: 1px solid var(--royal-gold-border);
+      border-left: 4px solid var(--royal-gold);
       border-radius: var(--radius-sm);
       padding: 12px 14px;
       font-size: 0.9rem;
-      color: #6B4610;
+      color: #5E4310;
     }
 
     .memory-tip-box strong {
-      color: #8E5E16;
+      color: var(--accent-ochre);
     }
 
     .exam-actions {
@@ -1046,7 +945,8 @@
       z-index: 100;
       width: min(330px, calc(100vw - 24px));
       background: var(--bg-surface);
-      border: 1.5px solid var(--border-strong);
+      border: 1.5px solid var(--royal-gold);
+      border-top: 4px solid var(--royal-navy);
       border-radius: var(--radius-md);
       box-shadow: var(--shadow-lg);
       padding: 16px;
@@ -1073,9 +973,9 @@
 
     .wp-word {
       font-family: var(--font-display);
-      font-size: 1.18rem;
+      font-size: 1.2rem;
       font-weight: 700;
-      color: var(--ink-primary);
+      color: var(--royal-navy);
       line-height: 1.2;
     }
 
@@ -1102,18 +1002,18 @@
 
     .wp-close:hover {
       background: var(--border-warm);
-      color: var(--ink-primary);
+      color: var(--royal-navy);
     }
 
     .wp-audio-btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: var(--accent-green-soft);
-      color: var(--accent-green);
-      border: 1px solid var(--accent-green-border);
-      padding: 5px 11px;
-      border-radius: 999px;
+      background: var(--royal-navy);
+      color: var(--royal-gold-soft);
+      border: 1px solid var(--royal-gold);
+      padding: 5px 12px;
+      border-radius: var(--radius-sm);
       font-family: var(--font-thai);
       font-size: 0.8rem;
       font-weight: 600;
@@ -1122,29 +1022,30 @@
     }
 
     .wp-audio-btn:hover {
-      background: var(--accent-green);
-      color: #FFFFFF;
+      background: var(--royal-crimson);
+      color: #FFFEFA;
     }
 
     .wp-meaning {
       font-size: 0.96rem;
       font-weight: 600;
-      color: var(--ink-primary);
+      color: var(--royal-navy);
       margin-bottom: 8px;
     }
 
     .wp-tip {
       font-size: 0.83rem;
-      color: #6B4610;
-      background: var(--accent-ochre-soft);
-      border: 1px solid var(--accent-ochre-border);
+      color: #5E4310;
+      background: var(--royal-gold-pale);
+      border: 1px solid var(--royal-gold-border);
+      border-left: 3px solid var(--royal-gold);
       padding: 8px 10px;
-      border-radius: 8px;
+      border-radius: var(--radius-sm);
       line-height: 1.5;
     }
 
     /* =========================================================
-       RESULTS & DIAGNOSTIC DASHBOARD
+       RESULTS & DIAGNOSTIC DASHBOARD (ROYAL REPORT)
        ========================================================= */
     .results-hero {
       display: grid;
@@ -1155,11 +1056,12 @@
     }
 
     .score-ring {
-      width: 132px;
-      height: 132px;
+      width: 136px;
+      height: 136px;
       border-radius: 50%;
       background: var(--accent-green-soft);
-      border: 6px solid var(--accent-green);
+      border: 5px solid var(--accent-green);
+      box-shadow: inset 0 0 0 3px var(--royal-gold-border);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -1168,8 +1070,8 @@
     }
 
     .score-ring.mid {
-      background: var(--accent-ochre-soft);
-      border-color: var(--accent-ochre);
+      background: var(--royal-gold-pale);
+      border-color: var(--royal-gold);
     }
 
     .score-ring.low {
@@ -1179,14 +1081,14 @@
 
     .score-big {
       font-family: var(--font-display);
-      font-size: 2.1rem;
+      font-size: 2.05rem;
       font-weight: 700;
       line-height: 1;
-      color: var(--ink-primary);
+      color: var(--royal-navy);
     }
 
     .score-sub {
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       font-weight: 600;
       color: var(--ink-secondary);
       margin-top: 4px;
@@ -1203,10 +1105,10 @@
       background: var(--bg-subtle);
       border: 1px solid var(--border-warm);
       padding: 6px 12px;
-      border-radius: 8px;
+      border-radius: var(--radius-sm);
       font-size: 0.85rem;
       font-weight: 600;
-      color: var(--ink-secondary);
+      color: var(--royal-navy);
     }
 
     .cat-breakdown-list {
@@ -1235,14 +1137,14 @@
     .cat-bar-name {
       font-weight: 700;
       font-size: 0.94rem;
-      color: var(--ink-primary);
+      color: var(--royal-navy);
     }
 
     .weak-tag {
       font-size: 0.76rem;
       font-weight: 700;
       padding: 2px 8px;
-      border-radius: 999px;
+      border-radius: var(--radius-sm);
       background: var(--accent-red-soft);
       color: var(--accent-red);
       border: 1px solid var(--accent-red-border);
@@ -1253,7 +1155,7 @@
       font-size: 0.76rem;
       font-weight: 700;
       padding: 2px 8px;
-      border-radius: 999px;
+      border-radius: var(--radius-sm);
       background: var(--accent-green-soft);
       color: var(--accent-green);
       border: 1px solid var(--accent-green-border);
@@ -1279,7 +1181,7 @@
       color: var(--ink-secondary);
     }
 
-    /* Mistakes Review Accordion */
+    /* Mistakes Review */
     .mistake-card {
       border: 1px solid var(--border-warm);
       border-radius: var(--radius-md);
@@ -1296,7 +1198,6 @@
       justify-content: space-between;
       align-items: flex-start;
       gap: 12px;
-      cursor: pointer;
     }
 
     .mistake-body {
@@ -1315,20 +1216,20 @@
 
     .compare-box {
       padding: 10px 14px;
-      border-radius: 8px;
+      border-radius: var(--radius-sm);
       font-size: 0.88rem;
     }
 
     .compare-box.picked {
       background: var(--accent-red-soft);
       border: 1px solid var(--accent-red-border);
-      color: #8A2C1C;
+      color: #7A1422;
     }
 
     .compare-box.answer {
       background: var(--accent-green-soft);
       border: 1px solid var(--accent-green-border);
-      color: #144234;
+      color: #13382D;
     }
 
     /* =========================================================
@@ -1343,21 +1244,21 @@
 
     .filter-pill {
       padding: 8px 14px;
-      border-radius: 999px;
+      border-radius: var(--radius-sm);
       border: 1.5px solid var(--border-warm);
       background: var(--bg-surface);
       font-family: var(--font-thai);
       font-size: 0.86rem;
       font-weight: 600;
-      color: var(--ink-secondary);
+      color: var(--royal-navy);
       cursor: pointer;
       transition: all 0.15s ease;
     }
 
     .filter-pill.active {
-      background: var(--accent-green);
-      border-color: var(--accent-green);
-      color: #FFFFFF;
+      background: var(--royal-crimson);
+      border-color: var(--royal-gold);
+      color: #FFFEFA;
     }
 
     .vocab-grid {
@@ -1369,6 +1270,7 @@
     .vocab-card {
       background: var(--bg-surface);
       border: 1px solid var(--border-warm);
+      border-top: 3px solid var(--royal-gold);
       border-radius: var(--radius-md);
       padding: 18px;
       display: flex;
@@ -1386,9 +1288,9 @@
 
     .vocab-en {
       font-family: var(--font-display);
-      font-size: 1.12rem;
+      font-size: 1.14rem;
       font-weight: 700;
-      color: var(--ink-primary);
+      color: var(--royal-navy);
     }
 
     .vocab-pron {
@@ -1399,16 +1301,17 @@
     .vocab-th {
       font-size: 0.96rem;
       font-weight: 600;
-      color: var(--accent-green);
+      color: var(--royal-crimson);
     }
 
     .vocab-trick {
       font-size: 0.84rem;
-      color: #6B4610;
-      background: var(--accent-ochre-soft);
-      border: 1px solid var(--accent-ochre-border);
+      color: #5E4310;
+      background: var(--royal-gold-pale);
+      border: 1px solid var(--royal-gold-border);
+      border-left: 3px solid var(--royal-gold);
       padding: 8px 10px;
-      border-radius: 8px;
+      border-radius: var(--radius-sm);
       margin-top: auto;
     }
 
@@ -1455,23 +1358,24 @@
     .strategy-card {
       background: var(--bg-surface);
       border: 1px solid var(--border-warm);
+      border-top: 3px solid var(--royal-navy);
       border-radius: var(--radius-md);
       padding: 22px;
       box-shadow: var(--shadow-sm);
     }
 
     .strategy-num {
-      font-family: var(--font-display);
-      font-size: 1.5rem;
+      font-family: var(--font-royal);
+      font-size: 1.45rem;
       font-weight: 700;
-      color: var(--accent-green);
+      color: var(--royal-crimson);
       margin-bottom: 6px;
     }
 
     .strategy-card h3 {
       font-size: 1.05rem;
       margin-bottom: 8px;
-      color: var(--ink-primary);
+      color: var(--royal-navy);
     }
 
     .strategy-card p, .strategy-card li {
@@ -1489,13 +1393,14 @@
     }
 
     .spelling-alert {
-      background: var(--accent-ochre-soft);
-      border: 1px solid var(--accent-ochre-border);
-      border-radius: var(--radius-md);
+      background: var(--royal-gold-pale);
+      border: 1px solid var(--royal-gold-border);
+      border-left: 4px solid var(--royal-gold);
+      border-radius: var(--radius-sm);
       padding: 16px 20px;
       margin-top: 20px;
       font-size: 0.9rem;
-      color: #6B4610;
+      color: #5E4310;
     }
 
     /* =========================================================
@@ -1515,7 +1420,7 @@
         margin: 0 auto;
       }
 
-      .card {
+      .card, .royal-frame {
         padding: 20px;
       }
 
@@ -1539,10 +1444,17 @@
   <header class="app-header">
     <div class="header-inner">
       <div class="brand" onclick="switchTab('exam')">
-        <div class="brand-mark">M</div>
+        <div class="brand-mark" aria-hidden="true">
+          <!-- British Royal Crown SVG -->
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 18h18v2H3z" fill="currentColor" stroke="none"/>
+            <path d="M4 16L2.5 8l5.5 3.5L12 5l4 6.5L21.5 8 20 16H4z"/>
+            <circle cx="12" cy="3.5" r="1" fill="currentColor" stroke="none"/>
+          </svg>
+        </div>
         <div class="brand-text">
-          <h1>Midterm English Exam Studio</h1>
-          <span>สนามสอบเสมือนจริง อังกฤษสื่อสาร (Endangered Animals &amp; AI)</span>
+          <h1>ROYAL MIDTERM EXAMINATION</h1>
+          <span>ENGLISH STUDIO • สนามสอบเสมือนจริง อังกฤษสื่อสาร</span>
         </div>
       </div>
 
@@ -1560,7 +1472,7 @@
 
       <div id="headerTimer" class="header-timer" aria-live="polite">
         <span>⏱</span>
-        <span id="timerDisplay">20:00</span>
+        <span id="timerDisplay">25:00</span>
       </div>
     </div>
   </header>
@@ -1575,7 +1487,7 @@
 
       <!-- 1A. SETUP SCREEN -->
       <div id="exam-setup">
-        <div class="card hero-card">
+        <div class="card royal-frame hero-card">
           <div class="hero-grid">
             <div>
               <span class="section-eyebrow">MIDTERM MOCK EXAM • ม.4 อังกฤษสื่อสาร</span>
@@ -1758,14 +1670,14 @@
 
       <!-- 1C. RESULTS & DIAGNOSTIC DASHBOARD -->
       <div id="exam-results" style="display: none;">
-        <div class="card" style="margin-bottom: 22px;">
+        <div class="card royal-frame" style="margin-bottom: 22px;">
           <div class="results-hero">
             <div id="scoreRing" class="score-ring">
               <span id="resScoreBig" class="score-big">0/28</span>
               <span id="resPercent" class="score-sub">0%</span>
             </div>
             <div>
-              <span id="resStatusBadge" class="section-eyebrow">ผลการประเมิน</span>
+              <span id="resStatusBadge" class="section-eyebrow">ROYAL EXAMINATION REPORT</span>
               <h2 id="resHeadline" class="page-title" style="margin-bottom: 6px;">สรุปผลการสอบ Midterm</h2>
               <p id="resSummaryText" class="page-subtitle"></p>
               <div class="results-meta-pills">
@@ -2568,4 +2480,975 @@
         category: "animals-list",
         stem: "Which endangered ape needs the high mountain forests of Africa for food, water, and its natural habitat?",
         stemThai: "ลิงใหญ่ใกล้สูญพันธุ์ชนิดใดที่ต้องการป่าภูเขาสูงในแอฟริกาเพื่ออาหาร น้ำ และถิ่นที่อยู่อาศัย?",
-        co
+        correctKey: "mountain gorilla",
+        options: [
+          { key: "mountain gorilla", text: "Mountain gorilla", reason: "ถูกต้อง เพราะ Mountain gorilla (กอริลลาภูเขา) อาศัยในป่าภูเขาสูงของทวีปแอฟริกา" },
+          { key: "sumatran orangutan", text: "Sumatran orangutan", reason: "Sumatran orangutan อาศัยในเกาะสุมาตรา อินโดนีเซีย ไม่ใช่ภูเขาในแอฟริกา" },
+          { key: "sumatran tiger", text: "Sumatran tiger", reason: "Sumatran tiger เป็นเสือในเอเชีย ไม่ใช่ลิงใหญ่ในแอฟริกา" },
+          { key: "amur leopard", text: "Amur leopard", reason: "Amur leopard เป็นเสือดาวในรัสเซีย ไม่ใช่ลิงใหญ่ในแอฟริกา" }
+        ],
+        memoryTip: "High mountain forests (ป่าภูเขาสูง) + Africa + ape = Mountain Gorilla"
+      },
+
+      // ---------------- CATEGORY 3: AI & TECHNOLOGY VOCABULARY (7) ----------------
+      {
+        id: "ai1",
+        category: "ai-vocab",
+        stem: "Your smart speaker can understand what you say and respond to your questions. This uses _______.",
+        stemThai: "ลำโพงอัจฉริยะของคุณสามารถเข้าใจสิ่งที่คุณพูดและตอบคำถามได้ สิ่งนี้ใช้เทคโนโลยี _______",
+        correctKey: "voice recognition",
+        options: [
+          { key: "voice recognition", text: "voice recognition", reason: "ถูกต้อง เพราะ understand what you say (เข้าใจสิ่งที่พูด) คือระบบจดจำเสียงพูด (Voice recognition)" },
+          { key: "facial recognition", text: "facial recognition", reason: "Facial recognition คือระบบสแกนใบหน้า ไม่ใช่การฟังเสียงพูด" },
+          { key: "digital footprint", text: "digital footprint", reason: "Digital footprint คือร่องรอยประวัติออนไลน์ ไม่ใช่ระบบฟังเสียง" },
+          { key: "artificial intelligence", text: "artificial intelligence", reason: "AI เป็นคำภาพรวมกว้างๆ แต่โจทย์ระบุเจาะจงเรื่อง smart speaker + understand what you say จึงต้องตอบ Voice recognition" }
+        ],
+        memoryTip: "what you say (สิ่งที่คุณพูด) = Voice (เสียง) → Voice recognition"
+      },
+      {
+        id: "ai2",
+        category: "ai-vocab",
+        stem: "A social media user shares a false story about a famous person, and thousands believe it. This is _______.",
+        stemThai: "ผู้ใช้โซเชียลมีเดียแชร์เรื่องราวที่เป็นเท็จเกี่ยวกับคนดัง และคนนับพันหลงเชื่อ สิ่งนี้คือ _______",
+        correctKey: "misinformation",
+        options: [
+          { key: "misinformation", text: "misinformation", reason: "ถูกต้อง เพราะ Misinformation แปลว่าข้อมูลเท็จหรือข่าวปลอม (false story)" },
+          { key: "innovation", text: "innovation", reason: "Innovation แปลว่านวัตกรรมหรือสิ่งประดิษฐ์ใหม่ ไม่ใช่ข่าวปลอม" },
+          { key: "consent", text: "consent", reason: "Consent แปลว่าการขออนุญาต/ยินยอม ไม่เกี่ยวกับข่าวปลอม" },
+          { key: "chatbot", text: "chatbot", reason: "Chatbot คือโปรแกรมตอบแชทอัตโนมัติ ไม่ใช่เรื่องราวที่เป็นเท็จ" }
+        ],
+        memoryTip: "False story / untrue (เรื่องเท็จ/ไม่จริง) = Misinformation (Mis = ผิด)"
+      },
+      {
+        id: "ai3",
+        category: "ai-vocab",
+        stem: "A school uses a camera system to identify students by scanning their faces at the entrance. This is _______.",
+        stemThai: "โรงเรียนใช้ระบบกล้องเพื่อระบุตัวตนนักเรียนด้วยการสแกนใบหน้าที่ทางเข้า นี่คือ _______",
+        correctKey: "facial recognition",
+        options: [
+          { key: "facial recognition", text: "facial recognition", reason: "ถูกต้อง เพราะ scanning their faces (สแกนใบหน้า) ตรงกับ Facial recognition" },
+          { key: "voice recognition", text: "voice recognition", reason: "Voice recognition คือการจำเสียงพูด ไม่ใช่การสแกนใบหน้า" },
+          { key: "digital footprint", text: "digital footprint", reason: "Digital footprint คือร่องรอยการใช้งานอินเทอร์เน็ต ไม่ใช่ระบบสแกนหน้า" },
+          { key: "artificial intelligence", text: "artificial intelligence", reason: "AI เป็นคำกว้างเกินไป โจทย์เน้น scanning their faces จึงต้องตอบ Facial recognition" }
+        ],
+        memoryTip: "scanning their faces (สแกนหน้า) = Facial recognition"
+      },
+      {
+        id: "ai4",
+        category: "ai-vocab",
+        stem: "Every comment, photo, and post you share online becomes part of your permanent _______.",
+        stemThai: "ทุกคอมเมนต์ รูปภาพ และโพสต์ที่คุณแชร์ออนไลน์จะกลายเป็นส่วนหนึ่งของ _______ ถาวรของคุณ",
+        correctKey: "digital footprint",
+        options: [
+          { key: "digital footprint", text: "digital footprint", reason: "ถูกต้อง เพราะ Digital footprint คือร่องรอยดิจิทัลหรือประวัติทุกอย่างที่เราโพสต์และแชร์บนโลกออนไลน์" },
+          { key: "voice recognition", text: "voice recognition", reason: "Voice recognition คือระบบจดจำเสียงพูด ไม่ใช่ประวัติการโพสต์" },
+          { key: "facial recognition", text: "facial recognition", reason: "Facial recognition คือระบบสแกนใบหน้า ไม่ใช่ประวัติออนไลน์" },
+          { key: "artificial intelligence", text: "artificial intelligence", reason: "Artificial intelligence คือปัญญาประดิษฐ์ ไม่ใช่ร่องรอยการโพสต์ของเรา" }
+        ],
+        memoryTip: "comment, photo, post online = ทิ้งรอยเท้าไว้ในเน็ต = Digital Footprint"
+      },
+      {
+        id: "ai5",
+        category: "ai-vocab",
+        stem: "A company wants to use your photograph for advertising. It must first ask for your _______.",
+        stemThai: "บริษัทแห่งหนึ่งต้องการนำรูปถ่ายของคุณไปใช้โฆษณา บริษัทต้องขอ _______ จากคุณก่อนเป็นอันดับแรก",
+        correctKey: "consent",
+        options: [
+          { key: "consent", text: "consent", reason: "ถูกต้อง เพราะ Consent แปลว่าความยินยอมหรือการอนุญาต (permission) ก่อนนำข้อมูลหรือรูปไปใช้" },
+          { key: "chatbot", text: "chatbot", reason: "Chatbot คือโปรแกรมตอบแชท ไม่ใช่การขออนุญาต" },
+          { key: "innovation", text: "innovation", reason: "Innovation คือนวัตกรรมใหม่ ไม่เกี่ยวกับการขออนุญาตใช้รูป" },
+          { key: "misinformation", text: "misinformation", reason: "Misinformation คือข้อมูลเท็จ ไม่ใช่การขอความยินยอม" }
+        ],
+        memoryTip: "ask for your ___ (ขออนุญาต/ขอความยินยอม) = Consent จำให้แม่น!"
+      },
+      {
+        id: "ai6",
+        category: "ai-vocab",
+        stem: "When you visit a website and receive automatic replies from a program that answers your questions, it is a _______.",
+        stemThai: "เมื่อคุณเข้าชมเว็บไซต์และได้รับการตอบกลับอัตโนมัติจากโปรแกรมที่ตอบคำถามของคุณ โปรแกรมนั้นคือ _______",
+        correctKey: "chatbot",
+        options: [
+          { key: "chatbot", text: "chatbot", reason: "ถูกต้อง เพราะ Chatbot คือโปรแกรมที่ตอบคำถามหรือแชทกับผู้ใช้อัตโนมัติบนเว็บไซต์" },
+          { key: "consent", text: "consent", reason: "Consent คือการยินยอม ไม่ใช่โปรแกรมตอบคำถาม" },
+          { key: "innovation", text: "innovation", reason: "Innovation คือนวัตกรรม ไม่ใช่ชื่อเรียกโปรแกรมตอบแชทอัตโนมัติ" },
+          { key: "misinformation", text: "misinformation", reason: "Misinformation คือข้อมูลปลอม ไม่ใช่โปรแกรมตอบกลับ" }
+        ],
+        memoryTip: "automatic replies + answers questions = Chatbot (หุ่นยนต์ตอบแชท)"
+      },
+      {
+        id: "ai7",
+        category: "ai-vocab",
+        stem: "A company develops a brand new system with features never seen before to control home appliances. This is an example of _______.",
+        stemThai: "บริษัทพัฒนาซอฟต์แวร์ระบบใหม่เอี่ยมที่มีคุณสมบัติไม่เคยมีมาก่อนเพื่อควบคุมเครื่องใช้ในบ้าน นี่คือตัวอย่างของ _______",
+        correctKey: "innovation",
+        options: [
+          { key: "innovation", text: "innovation", reason: "ถูกต้อง เพราะ Innovation คือนวัตกรรมหรือสิ่งใหม่ที่ไม่เคยมีมาก่อน (new system, never seen before)" },
+          { key: "misinformation", text: "misinformation", reason: "Misinformation คือข้อมูลเท็จ ไม่ใช่สิ่งประดิษฐ์ใหม่" },
+          { key: "consent", text: "consent", reason: "Consent คือการยินยอม ไม่ใช่การคิดค้นระบบใหม่" },
+          { key: "chatbot", text: "chatbot", reason: "Chatbot คือโปรแกรมแชท ไม่ใช่ระบบควบคุมเครื่องใช้ไฟฟ้าแนวใหม่" }
+        ],
+        memoryTip: "develops a new system / never seen before = Innovation (นวัตกรรมใหม่)"
+      },
+
+      // ---------------- CATEGORY 4: AI PROS & CONS (7) ----------------
+      {
+        id: "pc1",
+        category: "ai-proscons",
+        stem: "A hospital uses AI to analyze medical images and help doctors find diseases faster. Which advantage does this show?",
+        stemThai: "โรงพยาบาลใช้ AI วิเคราะห์ภาพถ่ายทางการแพทย์และช่วยให้หมอตรวจพบโรคเร็วขึ้น สิ่งนี้แสดงถึงข้อดีข้อใด?",
+        correctKey: "improves healthcare",
+        options: [
+          { key: "improves healthcare", text: "It improves healthcare", reason: "ถูกต้อง เพราะการช่วยหมอวิเคราะห์ภาพการแพทย์และตรวจโรคคือข้อดีด้าน 'การพัฒนาการแพทย์/สุขภาพ' (Improves healthcare)" },
+          { key: "helps communication", text: "It helps communication", reason: "การวิเคราะห์ภาพถ่ายทางการแพทย์ไม่ได้เน้นเรื่องการสื่อสารระหว่างคน" },
+          { key: "creates mistakes", text: "It creates mistakes", reason: "โจทย์พูดถึงข้อดี (advantage) ไม่ใช่การสร้างข้อผิดพลาด" },
+          { key: "replaces students", text: "It replaces students", reason: "ไม่เกี่ยวข้องกับโรงพยาบาลและแพทย์ในโจทย์เลย" }
+        ],
+        memoryTip: "เจอ hospital / doctors / diseases = Improves healthcare (ข้อดีด้านการแพทย์)"
+      },
+      {
+        id: "pc2",
+        category: "ai-proscons",
+        stem: "An online shop uses AI support to answer customer questions even at midnight without rest. Which advantage is this?",
+        stemThai: "ร้านค้าออนไลน์ใช้ระบบ AI ตอบคำถามลูกค้าได้แม้กระทั่งตอนเที่ยงคืนโดยไม่ต้องพัก นี่คือข้อดีข้อใด?",
+        correctKey: "works 24/7",
+        options: [
+          { key: "works 24/7", text: "AI works 24/7", reason: "ถูกต้อง เพราะทำงานได้ตอนเที่ยงคืนโดยไม่ต้องพัก (without rest) ตรงกับข้อดี AI works 24/7" },
+          { key: "costs money", text: "AI costs money", reason: "Costs money เป็นข้อเสีย (Disadvantage) ไม่ใช่ข้อดี" },
+          { key: "makes errors", text: "AI makes errors", reason: "Makes errors เป็นข้อเสีย ไม่ใช่ข้อดีของการทำงานไม่หยุดพัก" },
+          { key: "replaces jobs", text: "AI replaces jobs", reason: "Replaces jobs เป็นข้อเสีย ไม่ใช่ข้อดีที่โจทย์ถาม" }
+        ],
+        memoryTip: "midnight / without rest (ทำได้ตลอดไม่พัก) = Works 24/7 (24 ชม. 7 วัน)"
+      },
+      {
+        id: "pc3",
+        category: "ai-proscons",
+        stem: "A factory installs smart robots to do tasks that human workers used to do. Which disadvantage of AI is this?",
+        stemThai: "โรงงานติดตั้งหุ่นยนต์อัจฉริยะเพื่อทำงานที่คนงานมนุษย์เคยทำ นี่คือข้อเสียข้อใดของ AI?",
+        correctKey: "replace some jobs",
+        options: [
+          { key: "replace some jobs", text: "It may replace some jobs", reason: "ถูกต้อง เพราะการเอาหุ่นยนต์มาทำงานแทนมนุษย์คือข้อเสีย 'อาจแทนที่บางอาชีพ' (May replace some jobs)" },
+          { key: "saves time", text: "It saves a lot of time", reason: "Saves time เป็นข้อดี (Advantage) แต่โจทย์ถามหาข้อเสีย (Disadvantage)" },
+          { key: "helps learn", text: "It helps people learn", reason: "Helps people learn เป็นข้อดี ไม่เกี่ยวกับหุ่นยนต์แทนที่คนงาน" },
+          { key: "daily life", text: "It makes life easier", reason: "Makes life easier เป็นข้อดี ไม่ใช่ข้อเสีย" }
+        ],
+        memoryTip: "robots do tasks human workers used to do = May replace some jobs (แย่งงานคน)"
+      },
+      {
+        id: "pc4",
+        category: "ai-proscons",
+        stem: "An app collects your personal location and online data without asking for permission. Which disadvantage is this?",
+        stemThai: "แอปพลิเคชันเก็บข้อมูลตำแหน่งส่วนตัวและข้อมูลออนไลน์ของคุณโดยไม่ขออนุญาต นี่คือข้อเสียข้อใด?",
+        correctKey: "privacy problems",
+        options: [
+          { key: "privacy problems", text: "Privacy problems", reason: "ถูกต้อง เพราะการแอบเก็บข้อมูลส่วนตัวโดยไม่ขออนุญาตคือ 'ปัญหาความเป็นส่วนตัว' (Privacy problems)" },
+          { key: "saves time", text: "Saves time", reason: "Saves time เป็นข้อดี ไม่ใช่ปัญหาการละเมิดข้อมูลส่วนตัว" },
+          { key: "works 24/7", text: "Works 24/7", reason: "Works 24/7 เป็นข้อดี ไม่ใช่ข้อเสีย" },
+          { key: "new technology", text: "New technology", reason: "การสร้างเทคโนโลยีใหม่เป็นข้อดี ไม่ใช่ปัญหาความเป็นส่วนตัว" }
+        ],
+        memoryTip: "collects personal data without permission = Privacy problems (ปัญหาความเป็นส่วนตัว)"
+      },
+      {
+        id: "pc5",
+        category: "ai-proscons",
+        stem: "Some students use AI to do every homework task and stop thinking on their own. Which disadvantage does this show?",
+        stemThai: "นักเรียนบางคนใช้ AI ทำการบ้านทุกอย่างและหยุดคิดด้วยตัวเอง สิ่งนี้แสดงถึงข้อเสียข้อใด?",
+        correctKey: "too much dependence",
+        options: [
+          { key: "too much dependence", text: "Too much dependence", reason: "ถูกต้อง เพราะการพึ่งพา AI ทุกอย่างจนไม่คิดเองคือ 'การพึ่งพามากเกินไป' (Too much dependence)" },
+          { key: "improves healthcare", text: "Improves healthcare", reason: "Improves healthcare เป็นข้อดีด้านการแพทย์ ไม่เกี่ยวกับการทำการบ้าน" },
+          { key: "helps communication", text: "Helps communication", reason: "Helps communication เป็นข้อดีด้านการสื่อสาร ไม่ใช่ข้อเสีย" },
+          { key: "creates technology", text: "Creates technology", reason: "Creates technology เป็นข้อดี ไม่ใช่ปัญหาการพึ่งพา AI เกินไป" }
+        ],
+        memoryTip: "stop thinking on their own (ไม่คิดเอง พึ่งแต่ AI) = Too much dependence"
+      },
+      {
+        id: "pc6",
+        category: "ai-proscons",
+        stem: "People debate whether it is right or wrong for companies to use AI to make unfair decisions. Which disadvantage is this?",
+        stemThai: "ผู้คนถกเถียงกันว่าถูกหรือผิดที่บริษัทใช้ AI ในการตัดสินใจที่ไม่เป็นธรรม นี่คือข้อเสียข้อใด?",
+        correctKey: "ethical problems",
+        options: [
+          { key: "ethical problems", text: "Ethical problems", reason: "ถูกต้อง เพราะ Ethical problems คือปัญหาด้านจริยธรรมที่เกี่ยวกับความถูกและผิด (what is right and wrong)" },
+          { key: "cost problems", text: "High cost problems", reason: "High cost คือเรื่องราคาแพง ไม่ใช่เรื่องความถูกหรือผิดทางจริยธรรม" },
+          { key: "speed problems", text: "Slow speed problems", reason: "ไม่ได้พูดถึงความช้าของระบบ แต่พูดถึงความถูกหรือผิด (right or wrong)" },
+          { key: "learning problems", text: "Hard learning problems", reason: "ไม่ได้พูดถึงความยากในการเรียนรู้" }
+        ],
+        memoryTip: "right or wrong (ถูกหรือผิดทางศีลธรรม) = Ethical problems (ปัญหาจริยธรรม)"
+      },
+      {
+        id: "pc7",
+        category: "ai-proscons",
+        stem: "A translation app helps people who speak different languages understand each other easily. Which advantage is this?",
+        stemThai: "แอปแปลภาษาช่วยให้คนที่พูดคนละภาษาสามารถเข้าใจกันได้ง่ายขึ้น นี่คือข้อดีข้อใด?",
+        correctKey: "helps with communication",
+        options: [
+          { key: "helps with communication", text: "Helps with communication", reason: "ถูกต้อง เพราะการแปลภาษาให้คนเข้าใจกันคือข้อดี 'ช่วยในการสื่อสาร' (Helps with communication)" },
+          { key: "privacy problems", text: "Causes privacy problems", reason: "Privacy problems เป็นข้อเสีย ไม่ใช่ข้อดีที่โจทย์ถาม" },
+          { key: "replace jobs", text: "May replace some jobs", reason: "May replace some jobs เป็นข้อเสีย ไม่ใช่ข้อดีของการแปลภาษา" },
+          { key: "cost money", text: "Can cost a lot of money", reason: "Can cost a lot of money เป็นข้อเสีย ไม่ใช่ข้อดี" }
+        ],
+        memoryTip: "speak different languages + understand each other = Helps with communication"
+      }
+    ];
+
+    /* =========================================================
+       3. VOCABULARY STUDY GUIDE DATA
+       ========================================================= */
+    const VOCAB_GUIDE = [
+      // Endangered Animals Vocab
+      { cat: "animals-vocab", en: "Species", pron: "สปี-ชีส์", th: "สายพันธุ์ / ชนิดของสิ่งมีชีวิต", trick: "จำ: กลุ่มสัตว์ชนิดเดียวกัน (same kind) ระวังสะกด Species ไม่ใช่ Speices" },
+      { cat: "animals-vocab", en: "Habitat", pron: "แฮบ-บิ-แทท", th: "ถิ่นที่อยู่อาศัยตามธรรมชาติ", trick: "จำ: บ้านของสัตว์ (natural home) ที่มีอาหารและน้ำ" },
+      { cat: "animals-vocab", en: "Deforestation", pron: "ดี-ฟอ-เรส-เท-ชัน", th: "การตัดไม้ทำลายป่า", trick: "จำ: De (เอาออก) + Forest (ป่า) = ตัดป่าทิ้ง" },
+      { cat: "animals-vocab", en: "Habitat loss", pron: "แฮบ-บิ-แทท ลอส", th: "การสูญเสียถิ่นที่อยู่อาศัย", trick: "จำ: Habitat (บ้าน) + Loss (หายไป) = สัตว์ไม่มีบ้านอยู่" },
+      { cat: "animals-vocab", en: "Extinct", pron: "เอ็กซ์-ทิงก์ท", th: "สูญพันธุ์ (หมดไปจากโลกแล้ว)", trick: "จำ: หายไปหมดโลก ไม่เหลือแม้แต่ตัวเดียว (completely disappears)" },
+      { cat: "animals-vocab", en: "Rare", pron: "แรร์", th: "หายาก (เหลือน้อยมาก)", trick: "จำ: แรร์ไอเทม เหลือน้อยมากในป่า (very few remain) แต่ยังไม่สูญพันธุ์" },
+      { cat: "animals-vocab", en: "Overhunting", pron: "โอ-เวอร์-ฮัน-ทิง", th: "การล่าสัตว์มากเกินไป", trick: "จำ: Over (มากเกินไป) + Hunting (ล่า) = ล่าเยอะเกินจนสัตว์ลดลง" },
+      { cat: "animals-vocab", en: "Poaching", pron: "โพช-ชิง", th: "การลักลอบล่าสัตว์ผิดกฎหมาย", trick: "จำ: คีย์เวิร์ดคือ illegally hunt (ล่าผิดกฎหมาย) เพื่อเอาไปขาย" },
+
+      // Endangered Animals List
+      { cat: "animals-list", en: "Amur leopard", pron: "อามูร์ เลพ-เพิร์ด", th: "เสือดาวอามูร์", trick: "เสือดาวลายจุดเมืองหนาว (รัสเซีย/จีน) หายากมาก ถูกล่าเอาขน" },
+      { cat: "animals-list", en: "Javan Rhino", pron: "จา-แวน ไร-โน", th: "แรดชวา", trick: "แรดนอเดียว (single horn) อยู่ป่าดิบชื้นเกาะชวา อินโดนีเซีย" },
+      { cat: "animals-list", en: "Sumatran Orangutan", pron: "สุ-มา-ตรัน โอ-รัง-อู-ตัน", th: "ลิงอุรังอุตังสุมาตรา", trick: "ลิงใหญ่ขนสีส้มแดง อาศัยบนต้นไม้ เกาะสุมาตรา เดือดร้อนจากตัดป่า" },
+      { cat: "animals-list", en: "California Condor", pron: "แคลิ-ฟอร์-เนีย คอน-ดอร์", th: "นกแร้งแคลิฟอร์เนีย", trick: "นกบินได้ใหญ่ที่สุดในอเมริกาเหนือ ระวังสะกด Condor (มีตัว r)" },
+      { cat: "animals-list", en: "Mountain Gorilla", pron: "เมาน์-เทน กอ-ริล-ลา", th: "กอริลลาภูเขา", trick: "กอริลลาอาศัยในป่าภูเขาสูงแอฟริกา ต้องการป่าเพื่ออาหารและที่อยู่" },
+      { cat: "animals-list", en: "Sumatran tiger", pron: "สุ-มา-ตรัน ไท-เกอร์", th: "เสือโคร่งสุมาตรา", trick: "เสือโคร่งขนาดเล็กที่สุดในโลก อาศัยบนเกาะสุมาตรา อินโดนีเซีย" },
+      { cat: "animals-list", en: "Hawksbill turtle", pron: "ฮอว์กส์-บิล เทอร์-เทิล", th: "เต่ากระ", trick: "เต่าทะเลปากงุ้มเหมือนเหยี่ยว (Hawk) อยู่ตามแนวปะการัง" },
+      { cat: "animals-list", en: "Golden Poison frog", pron: "โกล-เดน พอย-ซัน ฟร็อก", th: "กบลูกศรพิษสีทอง", trick: "กบตัวจิ๋วสีเหลืองทองในโคลอมเบีย ผิวหนังมีพิษร้ายแรงที่สุดในโลก" },
+
+      // AI & Tech Vocab
+      { cat: "ai-vocab", en: "Innovation", pron: "อิน-โน-เว-ชัน", th: "นวัตกรรม / สิ่งประดิษฐ์ใหม่", trick: "จำ: Nova = ใหม่ → ระบบหรือฟีเจอร์ใหม่ที่ไม่เคยมีมาก่อน" },
+      { cat: "ai-vocab", en: "Digital Footprint", pron: "ดิจิ-ทัล ฟุต-พรินท์", th: "ร่องรอยดิจิทัล (ประวัติออนไลน์)", trick: "จำ: Footprint = รอยเท้า โพสต์/คอมเมนต์/รูป จะทิ้งรอยไว้ในเน็ต" },
+      { cat: "ai-vocab", en: "Facial recognition", pron: "เฟ-เชียล เร็ก-ค็อก-นิ-ชัน", th: "ระบบจดจำใบหน้า", trick: "จำ: Face (หน้า) = สแกนใบหน้าเข้าอาคารหรือปลดล็อกมือถือ" },
+      { cat: "ai-vocab", en: "Voice recognition", pron: "วอยซ์ เร็ก-ค็อก-นิ-ชัน", th: "ระบบจดจำเสียงพูด", trick: "จำ: Voice (เสียง) = สั่งงานลำโพงอัจฉริยะด้วยเสียงพูด" },
+      { cat: "ai-vocab", en: "Artificial intelligence", pron: "อาร์-ทิ-ฟิ-เชียล อิน-เทล-ลิ-เจนซ์", th: "ปัญญาประดิษฐ์ (AI)", trick: "คอมพิวเตอร์ที่คิด วิเคราะห์ภาพการแพทย์ และเรียนรู้ได้เหมือนคน" },
+      { cat: "ai-vocab", en: "Chatbot", pron: "แชท-บอท", th: "โปรแกรมตอบแชทอัตโนมัติ", trick: "จำ: Chat (คุย) + Bot (หุ่นยนต์) = ตอบคำถามลูกค้าอัตโนมัติบนเว็บ" },
+      { cat: "ai-vocab", en: "Consent", pron: "คอน-เซนท์", th: "การยินยอม / การขออนุญาต", trick: "จำ: ก่อนจะเอารูปหรือข้อมูลส่วนตัวเราไปใช้ ต้องขอ Consent ก่อน" },
+      { cat: "ai-vocab", en: "Misinformation", pron: "มิส-อิน-ฟอร์-เม-ชัน", th: "ข้อมูลเท็จ / ข่าวปลอม", trick: "จำ: Mis (ผิด) + Information (ข้อมูล) = ข้อมูลที่ผิดหรือไม่เป็นความจริง" }
+    ];
+
+    /* =========================================================
+       4. APPLICATION STATE
+       ========================================================= */
+    let config = {
+      mode: "timed",     // 'timed' | 'practice'
+      timerMins: 25,     // 15 | 25
+      scope: "all"       // 'all' | 'quick' | category key
+    };
+
+    let examState = {
+      questions: [],
+      currentIndex: 0,
+      answers: {},       // qId -> { chosenIndex, isCorrect, timedOut }
+      timerInterval: null,
+      secondsLeft: 0,
+      secondsElapsed: 0,
+      isFinished: false
+    };
+
+    /* =========================================================
+       5. NAVIGATION & SETUP CONTROLS
+       ========================================================= */
+    function switchTab(tabName) {
+      closePopover();
+      document.querySelectorAll(".nav-tab").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tabName);
+      });
+      document.querySelectorAll(".view-section").forEach(sec => {
+        sec.classList.toggle("active", sec.id === "tab-" + tabName);
+      });
+    }
+
+    function selectMode(mode) {
+      config.mode = mode;
+      document.getElementById("mode-timed").classList.toggle("selected", mode === "timed");
+      document.getElementById("mode-practice").classList.toggle("selected", mode === "practice");
+      document.getElementById("timerPills").style.display = mode === "timed" ? "flex" : "none";
+    }
+
+    function selectTimer(mins, el) {
+      config.timerMins = mins;
+      document.querySelectorAll(".timer-pill").forEach(p => p.classList.remove("selected"));
+      el.classList.add("selected");
+    }
+
+    function selectScope(scope, el) {
+      config.scope = scope;
+      document.querySelectorAll("[data-scope]").forEach(btn => btn.classList.remove("selected"));
+      el.classList.add("selected");
+    }
+
+    /* =========================================================
+       6. BALANCED ANTI-PATTERN RANDOMIZATION ALGORITHM
+       Ensures A, B, C, D are evenly distributed and NO sequential
+       patterns (no >2 same letters in a row, no A-B-C-D cycles).
+       ========================================================= */
+    function shuffleArray(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function generateBalancedSlots(n) {
+      // Create strictly balanced pool of 0(A), 1(B), 2(C), 3(D)
+      const pool = [];
+      const base = Math.floor(n / 4);
+      const rem = n % 4;
+      for (let slot = 0; slot < 4; slot++) {
+        for (let k = 0; k < base; k++) pool.push(slot);
+      }
+      const extraSlots = shuffleArray([0, 1, 2, 3]).slice(0, rem);
+      pool.push(...extraSlots);
+
+      // Shuffle until no >2 identical in a row and no 4-step A-B-C-D / D-C-B-A cycle
+      for (let attempt = 0; attempt < 200; attempt++) {
+        const cand = shuffleArray(pool);
+        let valid = true;
+        for (let i = 2; i < cand.length; i++) {
+          if (cand[i] === cand[i - 1] && cand[i] === cand[i - 2]) {
+            valid = false;
+            break;
+          }
+        }
+        if (valid) {
+          for (let i = 3; i < cand.length; i++) {
+            const asc = cand[i - 3] === 0 && cand[i - 2] === 1 && cand[i - 1] === 2 && cand[i] === 3;
+            const desc = cand[i - 3] === 3 && cand[i - 2] === 2 && cand[i - 1] === 1 && cand[i] === 0;
+            if (asc || desc) {
+              valid = false;
+              break;
+            }
+          }
+        }
+        if (valid) return cand;
+      }
+      return shuffleArray(pool);
+    }
+
+    function buildExamQuestions(customPool = null) {
+      let selected = [];
+      if (customPool) {
+        selected = shuffleArray(customPool);
+      } else if (config.scope === "all") {
+        selected = shuffleArray(QUESTION_BANK);
+      } else if (config.scope === "quick") {
+        const cats = ["animals-vocab", "animals-list", "ai-vocab", "ai-proscons"];
+        cats.forEach(c => {
+          const items = shuffleArray(QUESTION_BANK.filter(q => q.category === c)).slice(0, 3);
+          selected.push(...items);
+        });
+        selected = shuffleArray(selected);
+      } else {
+        selected = shuffleArray(QUESTION_BANK.filter(q => q.category === config.scope));
+      }
+
+      const targetSlots = generateBalancedSlots(selected.length);
+
+      return selected.map((q, idx) => {
+        const correctOpt = q.options.find(o => o.key === q.correctKey);
+        const distractors = shuffleArray(q.options.filter(o => o.key !== q.correctKey));
+        const slot = targetSlots[idx];
+        const arranged = [];
+        let dIdx = 0;
+        for (let s = 0; s < 4; s++) {
+          if (s === slot) arranged.push(correctOpt);
+          else arranged.push(distractors[dIdx++]);
+        }
+        return {
+          ...q,
+          arrangedOptions: arranged,
+          correctIndex: slot
+        };
+      });
+    }
+
+    /* =========================================================
+       7. START, TIMER & RENDER QUESTION
+       ========================================================= */
+    function startExam(customPool = null) {
+      closePopover();
+      clearInterval(examState.timerInterval);
+
+      examState = {
+        questions: buildExamQuestions(customPool),
+        currentIndex: 0,
+        answers: {},
+        timerInterval: null,
+        secondsLeft: config.timerMins * 60,
+        secondsElapsed: 0,
+        isFinished: false
+      };
+
+      document.getElementById("exam-setup").style.display = "none";
+      document.getElementById("exam-results").style.display = "none";
+      document.getElementById("exam-active").style.display = "block";
+
+      const timerEl = document.getElementById("headerTimer");
+      timerEl.classList.remove("warn", "danger");
+
+      if (config.mode === "timed") {
+        timerEl.classList.add("visible");
+        updateTimerUI();
+        examState.timerInterval = setInterval(() => {
+          examState.secondsLeft--;
+          examState.secondsElapsed++;
+          updateTimerUI();
+          if (examState.secondsLeft <= 0) {
+            clearInterval(examState.timerInterval);
+            finishExam(true);
+          }
+        }, 1000);
+      } else {
+        timerEl.classList.remove("visible");
+        examState.timerInterval = setInterval(() => {
+          examState.secondsElapsed++;
+        }, 1000);
+      }
+
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function updateTimerUI() {
+      const mins = Math.max(0, Math.floor(examState.secondsLeft / 60));
+      const secs = Math.max(0, examState.secondsLeft % 60);
+      document.getElementById("timerDisplay").textContent =
+        String(mins).padStart(2, "0") + ":" + String(secs).padStart(2, "0");
+
+      const timerEl = document.getElementById("headerTimer");
+      timerEl.classList.remove("warn", "danger");
+      if (examState.secondsLeft <= 120) {
+        timerEl.classList.add("danger");
+      } else if (examState.secondsLeft <= 240) {
+        timerEl.classList.add("warn");
+      }
+    }
+
+    function returnToSetup() {
+      clearInterval(examState.timerInterval);
+      closePopover();
+      document.getElementById("headerTimer").classList.remove("visible");
+      document.getElementById("exam-active").style.display = "none";
+      document.getElementById("exam-results").style.display = "none";
+      document.getElementById("exam-setup").style.display = "block";
+    }
+
+    /* =========================================================
+       8. CLICK-TO-TRANSLATE TOKENIZER & POPOVER
+       ========================================================= */
+    function tokenizeEnglishHTML(text) {
+      // Protect multi-word phrases first (longest first)
+      const sortedPhrases = [...PHRASES].sort((a, b) => b.length - a.length);
+      let working = text;
+      const placeholders = [];
+
+      sortedPhrases.forEach(phrase => {
+        const escaped = phrase.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        const regex = new RegExp(`\\b${escaped}\\b`, "gi");
+        working = working.replace(regex, match => {
+          const id = `@@PHRASE_${placeholders.length}@@`;
+          placeholders.push({ id, text: match, key: phrase.toLowerCase() });
+          return id;
+        });
+      });
+
+      // Wrap remaining English words (2+ chars or 'a')
+      working = working.replace(/\b([A-Za-z][A-Za-z0-9\/'-]*)\b/g, (match) => {
+        if (match.startsWith("@@PHRASE_")) return match;
+        return `<span class="word-token" data-word="${match.toLowerCase()}" onclick="inspectWord(event, this)">${match}</span>`;
+      });
+
+      // Restore phrases as clickable tokens
+      placeholders.forEach(p => {
+        const token = `<span class="word-token" data-word="${p.key}" onclick="inspectWord(event, this)">${p.text}</span>`;
+        working = working.replace(p.id, token);
+      });
+
+      return working;
+    }
+
+    function lookupWord(rawKey) {
+      const key = rawKey.toLowerCase().trim();
+      if (DICT[key]) return { term: rawKey, ...DICT[key] };
+      // Basic fallback for plurals / -ed / -ing
+      if (key.endsWith("s") && DICT[key.slice(0, -1)]) return { term: rawKey, ...DICT[key.slice(0, -1)] };
+      if (key.endsWith("es") && DICT[key.slice(0, -2)]) return { term: rawKey, ...DICT[key.slice(0, -2)] };
+      if (key.endsWith("ed") && DICT[key.slice(0, -2)]) return { term: rawKey, ...DICT[key.slice(0, -2)] };
+      if (key.endsWith("ing") && DICT[key.slice(0, -3)]) return { term: rawKey, ...DICT[key.slice(0, -3)] };
+      return { term: rawKey, pos: "word", pron: rawKey, th: "คำศัพท์ภาษาอังกฤษในบริบทของประโยค" };
+    }
+
+    function inspectWord(event, el) {
+      event.stopPropagation();
+      const rawKey = el.dataset.word;
+      const displayWord = el.textContent;
+      const info = lookupWord(rawKey);
+
+      document.querySelectorAll(".word-token.active-word").forEach(w => w.classList.remove("active-word"));
+      el.classList.add("active-word");
+
+      document.getElementById("wpWord").textContent = displayWord;
+      document.getElementById("wpMeta").textContent = `${info.pos} • อ่านว่า "${info.pron}"`;
+      document.getElementById("wpMeaning").textContent = info.th;
+
+      const tipEl = document.getElementById("wpTip");
+      if (info.tip) {
+        tipEl.textContent = "💡 " + info.tip;
+        tipEl.style.display = "block";
+      } else {
+        tipEl.style.display = "none";
+      }
+
+      const audioBtn = document.getElementById("wpAudioBtn");
+      audioBtn.onclick = () => speakEnglish(displayWord);
+
+      const pop = document.getElementById("wordPopover");
+      pop.classList.add("visible");
+
+      // Position near clicked word within viewport
+      const rect = el.getBoundingClientRect();
+      const popW = pop.offsetWidth || 320;
+      const popH = pop.offsetHeight || 180;
+
+      let left = rect.left + (rect.width / 2) - (popW / 2);
+      left = Math.max(12, Math.min(left, window.innerWidth - popW - 12));
+
+      let top = rect.bottom + 10;
+      if (top + popH > window.innerHeight - 12) {
+        top = rect.top - popH - 10;
+      }
+      top = Math.max(12, top);
+
+      pop.style.left = left + "px";
+      pop.style.top = top + "px";
+    }
+
+    function closePopover() {
+      document.getElementById("wordPopover").classList.remove("visible");
+      document.querySelectorAll(".word-token.active-word").forEach(w => w.classList.remove("active-word"));
+    }
+
+    document.addEventListener("click", (e) => {
+      const pop = document.getElementById("wordPopover");
+      if (pop.classList.contains("visible") && !pop.contains(e.target) && !e.target.classList.contains("word-token")) {
+        closePopover();
+      }
+    });
+
+    function speakEnglish(text) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "en-GB";
+      utter.rate = 0.92;
+      window.speechSynthesis.speak(utter);
+    }
+
+    /* =========================================================
+       9. RENDER CURRENT QUESTION & INSTANT FEEDBACK
+       ========================================================= */
+    const LETTERS = ["A", "B", "C", "D"];
+
+    function renderQuestion() {
+      closePopover();
+      const q = examState.questions[examState.currentIndex];
+      const total = examState.questions.length;
+      const num = examState.currentIndex + 1;
+
+      // Progress
+      document.getElementById("progressText").textContent = `ข้อที่ ${num} จาก ${total}`;
+      const correctCount = Object.values(examState.answers).filter(a => a.isCorrect).length;
+      document.getElementById("liveScoreText").textContent = `ถูก ${correctCount} ข้อ`;
+      document.getElementById("progressFill").style.width = `${((num - 1) / total) * 100}%`;
+
+      // Header
+      document.getElementById("qNumberLabel").textContent = `Question ${String(num).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
+      const catTag = document.getElementById("qCatTag");
+      catTag.className = "cat-tag " + q.category;
+      catTag.textContent = CATEGORY_META[q.category].name;
+
+      // Stem
+      document.getElementById("qStem").innerHTML = tokenizeEnglishHTML(q.stem);
+      const thaiBox = document.getElementById("qStemThai");
+      thaiBox.textContent = "คำแปลโจทย์: " + q.stemThai;
+      thaiBox.classList.remove("visible");
+      document.getElementById("toggleStemThaiBtn").textContent = "🌐 แปลโจทย์ทั้งประโยค";
+
+      // Choices
+      const choicesEl = document.getElementById("choicesList");
+      choicesEl.innerHTML = "";
+      q.arrangedOptions.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "choice-btn";
+        btn.dataset.idx = idx;
+        btn.innerHTML = `
+          <span class="choice-letter">${LETTERS[idx]}</span>
+          <span class="choice-text">${tokenizeEnglishHTML(opt.text)}</span>
+          <span class="choice-status-badge"></span>
+        `;
+        btn.addEventListener("click", (e) => {
+          if (e.target.classList.contains("word-token")) return;
+          handleChoiceSelect(idx);
+        });
+        choicesEl.appendChild(btn);
+      });
+
+      // Reset feedback & next button
+      const fb = document.getElementById("feedbackPanel");
+      fb.className = "feedback-panel";
+      document.getElementById("nextBtn").style.display = "none";
+    }
+
+    function toggleStemThai() {
+      const box = document.getElementById("qStemThai");
+      const btn = document.getElementById("toggleStemThaiBtn");
+      const isVis = box.classList.toggle("visible");
+      btn.textContent = isVis ? "🌐 ซ่อนคำแปลโจทย์" : "🌐 แปลโจทย์ทั้งประโยค";
+    }
+
+    function handleChoiceSelect(chosenIdx) {
+      const q = examState.questions[examState.currentIndex];
+      if (examState.answers[q.id]) return; // Already locked
+
+      const isCorrect = chosenIdx === q.correctIndex;
+      examState.answers[q.id] = { chosenIndex: chosenIdx, isCorrect, timedOut: false };
+
+      // Update live score
+      const correctCount = Object.values(examState.answers).filter(a => a.isCorrect).length;
+      document.getElementById("liveScoreText").textContent = `ถูก ${correctCount} ข้อ`;
+      document.getElementById("progressFill").style.width = `${((examState.currentIndex + 1) / examState.questions.length) * 100}%`;
+
+      // Style choice buttons
+      const buttons = document.querySelectorAll("#choicesList .choice-btn");
+      buttons.forEach((btn, idx) => {
+        btn.classList.add("locked");
+        const badge = btn.querySelector(".choice-status-badge");
+        if (idx === q.correctIndex) {
+          btn.classList.add("is-correct");
+          badge.textContent = "✓ คำตอบที่ถูก";
+        } else if (idx === chosenIdx && !isCorrect) {
+          btn.classList.add("is-wrong");
+          badge.textContent = "✕ ที่คุณเลือก";
+        } else {
+          btn.classList.add("dimmed");
+        }
+      });
+
+      // Build Personalized Feedback
+      const fb = document.getElementById("feedbackPanel");
+      const banner = document.getElementById("feedbackBanner");
+      const body = document.getElementById("feedbackBody");
+
+      const correctLetter = LETTERS[q.correctIndex];
+      const chosenLetter = LETTERS[chosenIdx];
+      const correctOpt = q.arrangedOptions[q.correctIndex];
+      const chosenOpt = q.arrangedOptions[chosenIdx];
+
+      fb.className = "feedback-panel visible " + (isCorrect ? "correct" : "wrong");
+
+      if (isCorrect) {
+        banner.innerHTML = `✅ เยี่ยมมาก! คุณตอบถูก (ข้อ ${correctLetter}: ${correctOpt.text})`;
+      } else {
+        banner.innerHTML = `❌ ยังไม่ถูกครับ — คุณเลือกข้อ ${chosenLetter} แต่คำตอบที่ถูกคือข้อ ${correctLetter} (${correctOpt.text})`;
+      }
+
+      let html = "";
+      if (!isCorrect) {
+        html += `
+          <div class="fb-block">
+            <div class="fb-block-title fb-wrong-title">❌ ทำไมข้อ ${chosenLetter} (${chosenOpt.text}) ที่คุณเลือกถึงผิด:</div>
+            <div>${chosenOpt.reason}</div>
+          </div>
+        `;
+      }
+
+      html += `
+        <div class="fb-block">
+          <div class="fb-block-title fb-right-title">✅ ทำไมข้อ ${correctLetter} (${correctOpt.text}) ถึงถูก:</div>
+          <div>${correctOpt.reason}</div>
+        </div>
+      `;
+
+      // Other distractors
+      const others = q.arrangedOptions
+        .map((opt, idx) => ({ opt, idx }))
+        .filter(item => item.idx !== q.correctIndex && item.idx !== chosenIdx);
+
+      html += `
+        <div class="fb-block">
+          <div class="fb-block-title fb-others-title">🔎 ทำไมข้ออื่นถึงไม่ถูก:</div>
+          <ul class="fb-others-list">
+            ${others.map(o => `<li><strong>ข้อ ${LETTERS[o.idx]} (${o.opt.text}):</strong> ${o.opt.reason}</li>`).join("")}
+          </ul>
+        </div>
+      `;
+
+      html += `
+        <div class="memory-tip-box">
+          <strong>📌 ช็อตโน้ต &amp; วิธีจำ:</strong> ${q.memoryTip}
+        </div>
+      `;
+
+      body.innerHTML = html;
+
+      // Show Next / Finish Button
+      const nextBtn = document.getElementById("nextBtn");
+      const isLast = examState.currentIndex === examState.questions.length - 1;
+      nextBtn.textContent = isLast ? "ดูผลสอบและวิเคราะห์จุดอ่อน →" : "ข้อถัดไป →";
+      nextBtn.style.display = "inline-flex";
+    }
+
+    function nextQuestion() {
+      if (examState.currentIndex < examState.questions.length - 1) {
+        examState.currentIndex++;
+        renderQuestion();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        finishExam(false);
+      }
+    }
+
+    function finishExamEarly() {
+      finishExam(false);
+    }
+
+    /* =========================================================
+       10. END-OF-EXAM DIAGNOSTIC DASHBOARD
+       ========================================================= */
+    function finishExam(wasTimeout) {
+      clearInterval(examState.timerInterval);
+      examState.isFinished = true;
+      closePopover();
+      document.getElementById("headerTimer").classList.remove("visible");
+
+      // Mark unanswered questions
+      examState.questions.forEach(q => {
+        if (!examState.answers[q.id]) {
+          examState.answers[q.id] = { chosenIndex: -1, isCorrect: false, timedOut: wasTimeout };
+        }
+      });
+
+      const total = examState.questions.length;
+      const correct = Object.values(examState.answers).filter(a => a.isCorrect).length;
+      const wrong = total - correct;
+      const pct = Math.round((correct / total) * 100);
+
+      // Score Ring
+      const ring = document.getElementById("scoreRing");
+      ring.className = "score-ring " + (pct >= 80 ? "" : pct >= 60 ? "mid" : "low");
+      document.getElementById("resScoreBig").textContent = `${correct}/${total}`;
+      document.getElementById("resPercent").textContent = `${pct}%`;
+
+      // Readiness text
+      const statusBadge = document.getElementById("resStatusBadge");
+      const headline = document.getElementById("resHeadline");
+      const summary = document.getElementById("resSummaryText");
+
+      if (wasTimeout) {
+        statusBadge.textContent = "⏱ หมดเวลาสอบ (TIME'S UP)";
+      } else {
+        statusBadge.textContent = "ผลการประเมิน MIDTERM";
+      }
+
+      if (pct >= 85) {
+        headline.textContent = "พร้อมสอบระดับดีเยี่ยม! 🎉";
+        summary.textContent = "คุณแม่นคำศัพท์และแยกแยะตัวหลอกได้ดีมาก ทบทวนข้อที่พลาดเล็กน้อยก็พร้อมเก็บเต็มในห้องสอบจริงแล้วครับ";
+      } else if (pct >= 65) {
+        headline.textContent = "พื้นฐานดี แต่ยังมีจุดที่ควรเก็บเพิ่ม 📈";
+        summary.textContent = "คุณเข้าใจเนื้อหาส่วนใหญ่แล้ว ลองดูบทที่ขึ้นป้าย 'ควรทบทวนด่วน' ด้านล่างแล้วทำข้อที่ผิดซ้ำอีก 1 รอบครับ";
+      } else {
+        headline.textContent = "ควรทบทวนคำศัพท์และทำซ้ำก่อนสอบจริง 📚";
+        summary.textContent = "ไม่ต้องกังวลครับ การผิดตอนนี้คือการได้รู้จุดอ่อนก่อนเข้าห้องสอบ แนะนำให้อ่านช็อตโน้ตด้านล่างและคลังคำศัพท์แล้วลองสอบใหม่";
+      }
+
+      const m = Math.floor(examState.secondsElapsed / 60);
+      const s = examState.secondsElapsed % 60;
+      document.getElementById("resTimePill").textContent = `⏱ ใช้เวลา: ${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+      document.getElementById("resCorrectPill").textContent = `✅ ถูก: ${correct} ข้อ`;
+      document.getElementById("resWrongPill").textContent = `❌ ผิด/ไม่ได้ตอบ: ${wrong} ข้อ`;
+
+      // Category Performance Breakdown
+      const catStats = {};
+      examState.questions.forEach(q => {
+        if (!catStats[q.category]) catStats[q.category] = { total: 0, correct: 0 };
+        catStats[q.category].total++;
+        if (examState.answers[q.id].isCorrect) catStats[q.category].correct++;
+      });
+
+      const catList = document.getElementById("catBreakdownList");
+      catList.innerHTML = "";
+      Object.keys(catStats).forEach(catKey => {
+        const st = catStats[catKey];
+        const cPct = Math.round((st.correct / st.total) * 100);
+        const isWeak = cPct < 70;
+        const barColor = isWeak ? "var(--accent-red)" : cPct >= 85 ? "var(--accent-green)" : "var(--accent-ochre)";
+
+        const div = document.createElement("div");
+        div.className = "cat-bar-item";
+        div.innerHTML = `
+          <div class="cat-bar-top">
+            <div>
+              <span class="cat-bar-name">${CATEGORY_META[catKey].name}</span>
+              ${isWeak ? `<span class="weak-tag">ควรทบทวนด่วน</span>` : `<span class="strong-tag">ผ่านเกณฑ์</span>`}
+            </div>
+            <strong style="font-family: var(--font-display);">${st.correct}/${st.total} (${cPct}%)</strong>
+          </div>
+          <div class="cat-bar-track">
+            <div class="cat-bar-fill" style="width: ${cPct}%; background: ${barColor};"></div>
+          </div>
+          <div class="cat-advice">
+            ${isWeak ? "💡 คำแนะนำ: " + CATEGORY_META[catKey].advice : "✨ ทำได้ดีมากในบทนี้ รักษาความแม่นยำไว้ครับ"}
+          </div>
+        `;
+        catList.appendChild(div);
+      });
+
+      // Missed Questions Review
+      const missed = examState.questions.filter(q => !examState.answers[q.id].isCorrect);
+      const retryBtn = document.getElementById("retryMistakesBtn");
+      retryBtn.style.display = missed.length > 0 ? "inline-flex" : "none";
+
+      const mistakesContainer = document.getElementById("mistakesContainer");
+      const mistakesSubtitle = document.getElementById("mistakesSubtitle");
+
+      if (missed.length === 0) {
+        mistakesSubtitle.textContent = "สุดยอดมาก! คุณตอบถูกครบทุกข้อ ไม่มีข้อที่ผิดเลยครับ";
+        mistakesContainer.innerHTML = `
+          <div style="padding: 20px; text-align: center; background: var(--accent-green-soft); border-radius: 12px; color: var(--accent-green); font-weight: 600;">
+            🏆 Perfect Score! พร้อมลุยข้อสอบจริงแล้วครับ
+          </div>
+        `;
+      } else {
+        mistakesSubtitle.textContent = `พบข้อที่ผิดหรือไม่ได้ตอบทั้งหมด ${missed.length} ข้อ — อ่านเหตุผลและช็อตโน้ตด้านล่างเพื่อจำให้แม่น`;
+        mistakesContainer.innerHTML = missed.map((q, i) => {
+          const ans = examState.answers[q.id];
+          const correctOpt = q.arrangedOptions[q.correctIndex];
+          const chosenText = ans.chosenIndex === -1
+            ? (ans.timedOut ? "หมดเวลา / ไม่ได้ตอบ" : "ข้าม / ไม่ได้ตอบ")
+            : `ข้อ ${LETTERS[ans.chosenIndex]}: ${q.arrangedOptions[ans.chosenIndex].text}`;
+
+          return `
+            <div class="mistake-card">
+              <div class="mistake-header">
+                <div>
+                  <span class="cat-tag ${q.category}" style="margin-bottom: 6px; display: inline-block;">${CATEGORY_META[q.category].short}</span>
+                  <div style="font-weight: 600; color: var(--ink-primary); margin-top: 4px;">${i + 1}. ${q.stem}</div>
+                  <div style="font-size: 0.84rem; color: var(--ink-secondary); margin-top: 2px;">${q.stemThai}</div>
+                </div>
+              </div>
+              <div class="mistake-body">
+                <div class="compare-row">
+                  <div class="compare-box picked">
+                    <strong>ที่คุณเลือก:</strong><br />${chosenText}
+                  </div>
+                  <div class="compare-box answer">
+                    <strong>คำตอบที่ถูก:</strong><br />ข้อ ${LETTERS[q.correctIndex]}: ${correctOpt.text}
+                  </div>
+                </div>
+                <div>
+                  <strong>คำอธิบาย:</strong> ${correctOpt.reason}
+                  ${ans.chosenIndex !== -1 ? `<br /><span style="color: var(--accent-red);">• เหตุผลที่ข้อที่คุณเลือกผิด: ${q.arrangedOptions[ans.chosenIndex].reason}</span>` : ""}
+                </div>
+                <div class="memory-tip-box">
+                  <strong>📌 ช็อตโน้ต &amp; วิธีจำ:</strong> ${q.memoryTip}
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      document.getElementById("exam-active").style.display = "none";
+      document.getElementById("exam-results").style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function retryMistakes() {
+      const missedIds = examState.questions
+        .filter(q => !examState.answers[q.id].isCorrect)
+        .map(q => q.id);
+      const pool = QUESTION_BANK.filter(q => missedIds.includes(q.id));
+      if (pool.length > 0) {
+        startExam(pool);
+      }
+    }
+
+    /* =========================================================
+       11. VOCABULARY STUDY GUIDE RENDERER
+       ========================================================= */
+    function renderVocab(filter, btnEl) {
+      if (btnEl) {
+        document.querySelectorAll("#vocabFilters .filter-pill").forEach(p => p.classList.remove("active"));
+        btnEl.classList.add("active");
+      }
+
+      const grid = document.getElementById("vocabGrid");
+      const pcSec = document.getElementById("prosConsSection");
+
+      if (filter === "ai-proscons") {
+        grid.style.display = "none";
+        pcSec.style.display = "block";
+        pcSec.innerHTML = `
+          <div class="pros-cons-grid">
+            <div class="pc-box pros">
+              <h3 style="color: var(--accent-green);">✅ Advantages (Pros — ข้อดี)</h3>
+              <ul class="pc-list">
+                <li><strong>1. Saves time</strong> — ช่วยประหยัดเวลาในการทำงาน</li>
+                <li><strong>2. Helps people learn</strong> — ช่วยให้ผู้คนเรียนรู้ได้เร็วขึ้น</li>
+                <li><strong>3. Improves healthcare</strong> — พัฒนาการแพทย์และช่วยหมอตรวจโรค</li>
+                <li><strong>4. Works 24/7</strong> — ทำงานได้ตลอด 24 ชั่วโมง 7 วันไม่เหนื่อย</li>
+                <li><strong>5. Creates new technology</strong> — สร้างสรรค์เทคโนโลยีและนวัตกรรมใหม่ๆ</li>
+                <li><strong>6. Helps with communication</strong> — ช่วยในการสื่อสาร เช่น แปลภาษา</li>
+                <li><strong>7. Makes daily life easier</strong> — ทำให้ชีวิตประจำวันสะดวกสบายขึ้น</li>
+              </ul>
+            </div>
+            <div class="pc-box cons">
+              <h3 style="color: var(--accent-red);">❌ Disadvantages (Cons — ข้อเสีย)</h3>
+              <ul class="pc-list">
+                <li><strong>1. May replace some jobs</strong> — อาจเข้ามาแทนที่บางอาชีพ</li>
+                <li><strong>2. Privacy problems</strong> — ปัญหาความเป็นส่วนตัวและการเก็บข้อมูล</li>
+                <li><strong>3. Misinformation</strong> — การแพร่กระจายข้อมูลเท็จ/ข่าวปลอม</li>
+                <li><strong>4. Too much dependence</strong> — การพึ่งพา AI มากเกินไปจนไม่คิดเอง</li>
+                <li><strong>5. Can make mistakes</strong> — สามารถทำงานผิดพลาดได้</li>
+                <li><strong>6. Digital footprint risks</strong> — ความเสี่ยงจากร่องรอยข้อมูลออนไลน์</li>
+                <li><strong>7. Can cost a lot of money</strong> — อาจมีค่าใช้จ่ายสูง</li>
+                <li><strong>8. Ethical problems</strong> — ปัญหาด้านจริยธรรม (ความถูก-ผิด)</li>
+              </ul>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      grid.style.display = "grid";
+      pcSec.style.display = "none";
+
+      const items = filter === "all" ? VOCAB_GUIDE : VOCAB_GUIDE.filter(v => v.cat === filter);
+      grid.innerHTML = items.map(v => `
+        <div class="vocab-card">
+          <div class="vocab-card-top">
+            <div>
+              <div class="vocab-en">${v.en}</div>
+              <div class="vocab-pron">อ่านว่า "${v.pron}"</div>
+            </div>
+            <button type="button" class="wp-audio-btn" style="margin: 0;" onclick="speakEnglish('${v.en.replace(/'/g, "\\'")}')">
+              🔊 ฟัง
+            </button>
+          </div>
+          <div class="vocab-th">${v.th}</div>
+          <div class="vocab-trick">💡 ${v.trick}</div>
+        </div>
+      `).join("");
+    }
+
+    // Initialize Study Guide on load
+    window.addEventListener("DOMContentLoaded", () => {
+      renderVocab("all");
+    });
+  </script>
+</body>
+</html>
+``
